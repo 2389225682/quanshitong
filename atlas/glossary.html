@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes">
-<title>全史通术语词典 - 全史通 | 飞飞的知识库</title>
+<title>全史通术语词典 · 按朝代分卷 - 全史通 | 飞飞的知识库</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../common.css">
 <link rel="stylesheet" href="styles.css">
@@ -18,7 +18,7 @@
         <a href="index.html">线索总览</a>
         <a href="tax-line.html">赋税两千年</a>
         <a href="deep-topics.html">深度专题</a>
-        <a href="glossary.html">术语词典</a>
+        <a href="glossary.html" class="active">术语词典</a>
         <a href="roadmap.html">扩充路线图</a>
     </div>
 </nav>
@@ -27,65 +27,312 @@
         <div class="breadcrumb">
             <a href="../index.html">网站首页</a> &gt; <a href="../quanshitong.html">全史通</a> &gt; <a href="index.html">纵贯线索</a> &gt; 术语词典
         </div>
-        <h1>📖 全史通术语词典</h1>
+        <h1>📖 全史通术语词典 · 按朝代分卷</h1>
         <p style="color: var(--text-gray); font-style: italic;">规模变大之后，最怕「同一个词在这页是这个意思、那页是那个意思」。这一页把跨页反复出现的概念收成一处：定义、出处、史料层级、去哪看全文。</p>
-        <div style="margin-top:10px;color:var(--text-gray);font-size:0.9em;">当前收录 12 条 · 每条都标明可信度层级 · 由专题内容自动汇总，新增专题时按同一格式追加</div>
+        <div style="margin-top:10px;color:var(--text-gray);font-size:0.9em;">当前收录 <strong>72 条</strong> · 14 个朝代卷 + 1 个跨卷通用卷 + 1 个史料层级交叉视图 · 词条全部来自站内已有内容，由 <code>ops/gen_glossary.py</code> 统一生成</div>
     </div>
 
-    <div class="section">
-        <h2>🔎 怎么用这一页</h2>
+    <div class="section" id="howto">
+        <h2>🔎 怎么用这一页（为什么是双视图）</h2>
         <div class="definition-box">
-            <h4>📝 三条规则</h4>
-            <p>① <strong>先看出处</strong>：同一个词，正史、稗史、话本里的分量完全不同；<br>
-            ② <strong>再看层级</strong>：🟢 A 正史可放心引用 / 🟡 B 存疑或伪书，只作「据某书」呈现 / 🟠 C 小说话本，不作史实 / 🔵 D 后世记忆与学术新解；<br>
-            ③ <strong>最后点回链</strong>：每条都给出可展开的专题位置，不在这里重复长文。</p>
+            <h4>📝 分卷规则</h4>
+            <p>① <strong>主视图按朝代分卷</strong>，与门户「14 个历史时期」一一对应：从某个朝代进来，就能顺着找到该朝的术语；<br>
+            ② <strong>跨朝代的制度</strong>（均田制、府兵制、两税法、三省六部）不重复定义，在首创卷写清、后续卷用「参见」互链，保住连贯性；<br>
+            ③ <strong>不属于任何一朝的结构术语</strong>（时期矩阵、史料四层等）单列「跨卷通用」卷，不硬塞进朝代。</p>
+        </div>
+        <div class="warning-box">
+            <h4>⚠️ 按朝代分卷有一个代价，这里补回来</h4>
+            <p>朝代切开之后，「正史 / 稗史 / 话本」这条层级线索会被打散到各卷——牵羊礼（清末伪书）与昏德公（正史）会并排出现。<br>
+            所以：<strong>每条都带层级徽章</strong>，并另设 <a href="#level-index">「按史料层级查」交叉视图</a>，把同一层级的词重新聚在一起。两套视图看同一批词条，不新增第二个入口。</p>
         </div>
         <div class="highlight-box">
-            <h4>⚡ 最容易被问到的两条</h4>
-            <p><strong><a href="../song/jingkang.html#concept-qianyang">牵羊礼</a></strong>（正史无此事，细节出清末伪书）与 <strong><a href="../song/jingkang.html#concept-liujia">六甲法</a></strong>（正史有载，直接导致开封城破）——这两条差距最大，建议先读。</p>
+            <h4>⚡ 最容易被问到的两条（都在 <a href="#vol-song">宋卷</a>）</h4>
+            <p><strong><a href="../song/jingkang.html#concept-qianyang">牵羊礼</a></strong>（正史无此事，细节出清末伪书）与 <strong><a href="../song/jingkang.html#concept-liujia">六甲法</a></strong>（正史有载，直接导致开封城破）——这两条层级差距最大，建议先读。</p>
         </div>
     </div>
 
-    <div class="section">
-        <h2>🐑 靖康专题相关</h2>
+    <div class="section" id="vol-nav">
+        <h2>🗂️ 分卷导航（点朝代直达本页对应卷）</h2>
+        <div class="definition-box">
+            <p style="line-height:2.1;"><a href="#vol-xianqin">卷01 先秦</a> ｜ <a href="#vol-qin">卷02 秦</a> ｜ <a href="#vol-han">卷03 汉</a> ｜ <a href="#vol-sanguo">卷04 三国</a> ｜ <a href="#vol-jin">卷05 晋</a> ｜ <a href="#vol-nanbeichao">卷06 南北朝</a> ｜ <a href="#vol-sui">卷07 隋</a> ｜ <a href="#vol-tang">卷08 唐</a> ｜ <a href="#vol-wudai">卷09 五代</a> ｜ <a href="#vol-song">卷10 宋</a> ｜ <a href="#vol-yuan">卷11 元</a> ｜ <a href="#vol-ming">卷12 明</a> ｜ <a href="#vol-qing">卷13 清</a> ｜ <a href="#vol-minguo">卷14 民国</a> ｜ <a href="#vol-common">附卷 跨卷通用</a> ｜ <a href="#level-index">⚖️ 按史料层级查</a></p>
+        </div>
+        <p style="color:var(--text-gray);font-size:0.9em;">卷序与门户「探索朝代」一致；带「参见」的词条可跳到该制度首创或被改造的朝代卷。</p>
+    </div>
+    <div class="section" id="vol-xianqin">
+        <h2>📜 卷 01 · 先秦 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">夏商周 · 春秋战国</span></h2>
+        <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">全史通的时间轴起点。多数学说来自后世追记，凡有争议一律标层级。</p>
+        <h3>制度与法制</h3>
         <div class="comparison-table">
         <table>
         <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
         <tbody>
-        <tr><td><strong>牵羊礼</strong>（常误写「牵羊法」）</td><td>战败之君肉袒牵羊、交付处置权的投降礼；「披羊裘、絷毡条」的靖康版本极可能是清末人把典故字面化后编造</td><td>🟢 古礼见《左传》《史记》；🟡 靖康细节出《靖康稗史·呻吟语》，杨君 2023 证伪</td><td><a href="../song/jingkang.html#concept-qianyang">概念详解一</a></td></tr>
-        <tr><td><strong>肉袒牵羊</strong></td><td>脱上衣、牵羊（自比祭品）、把茅（纳贡）、面缚、衔璧、舆榇，源于古丧礼的整套亡国之礼</td><td>🟢 《史记·宋微子世家》《左传·宣公十二年》《晋书》《辽史》</td><td><a href="../song/jingkang.html#concept-qianyang">A.1 节</a></td></tr>
-        <tr><td><strong>昏德公 / 重昏侯</strong></td><td>金太宗给徽宗、钦宗的侮辱性封号；这才是正史里留档案的羞辱</td><td>🟢 《金史·太宗纪》《宋史》</td><td><a href="../song/jingkang.html#concept-qianyang">A.2 节</a></td></tr>
-        <tr><td><strong>六甲法 / 遁甲</strong></td><td>召请六甲神将、隐形神兵的道教方术；郭京用它令守军尽下、大开宣化门</td><td>🟢 《宋史·钦宗本纪》《宋史·孙傅传》《三朝北盟会编》</td><td><a href="../song/jingkang.html#concept-liujia">概念详解二</a></td></tr>
-        <tr><td><strong>六丁六甲</strong></td><td>甲子/甲戌/甲申/甲午/甲辰/甲寅六阳神与六丁六阴神，共十二位护法神将</td><td>🟢 《宋史·律历志》《后汉书·梁节王畅传》及道经</td><td><a href="../song/jingkang.html#concept-liujia">B.1 节</a></td></tr>
-        <tr><td><strong>《靖康稗史》</strong></td><td>号称南宋确庵/耐庵编的「稗史七种」，1892 年由谢家福首次拿出；沿袭 1879 年袁祖安本《会编》独有错字，近年多判为清末伪书</td><td>🟡 崔文印 1988 笺证推为信史 / 杨君 2023 证伪，两派并列</td><td><a href="../song/jingkang.html#sec-6">史料辨析</a></td></tr>
-        <tr><td><strong>大索金帛</strong></td><td>城破后金人下令全城搜刮金银、熔铜器佛像、籍没权贵家产，仍不足数</td><td>🟢 《宋史·钦宗本纪》「甲子，大索金帛」</td><td><a href="../song/jingkang.html#sec-4">第四节</a></td></tr>
-        <tr><td><strong>海上之盟</strong></td><td>1120 年宋金约定夹攻辽国；宋军攻燕京失利，让金人看清「富而不强」</td><td>🟢 《三朝北盟会编》《宋史》</td><td><a href="../song/jingkang.html#sec-1">第一节</a></td></tr>
+        <tr id="t-xianqin-1-1"><td><strong>井田制</strong><br><span style="font-size:0.8em;">🟡 B 存疑 / 伪书</span></td><td>西周土地制度：方里划井字为九区，中一区为公田、八夫助耕，收获归领主，土地不得买卖。学界对其是否普遍实行仍有争议。</td><td>《孟子》《周礼》系统；实行程度存疑</td><td><a href="../xianqin/tax.html">先秦 · 税收</a></td></tr>
+        <tr id="t-xianqin-1-2"><td><strong>初税亩</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>春秋鲁国「不分公田私田，按亩征税」，实际承认土地私有，被视为古代赋税第一次重大改革。</td><td>《左传》系统记载</td><td><a href="../xianqin/tax.html">先秦 · 税收</a></td></tr>
+        <tr id="t-xianqin-1-3"><td><strong>分封制 / 宗法制</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>以血缘分封诸侯、嫡长子继承，构成「家国同构」的政治骨架；秦以后被郡县制取代。</td><td>《史记》《左传》及金文</td><td><a href="../xianqin/institution.html">先秦 · 机构</a></td></tr>
+        <tr id="t-xianqin-1-4"><td><strong>铸刑书</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>前 536 年郑国子产把刑法铸于鼎上公布，打破「刑不可知则威不可测」，是成文法公布之始。</td><td>《左传·昭公六年》原文见站内页</td><td><a href="../xianqin/law.html">先秦 · 法律</a></td></tr>
         </tbody></table>
         </div>
     </div>
-
-    <div class="section">
-        <h2>🧵 纵贯 / 结构相关</h2>
+    <div class="section" id="vol-qin">
+        <h2>📜 卷 02 · 秦 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">前 221 — 前 207</span></h2>
+        <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">第一个中央集权郡县制王朝，制度密度高、存续极短。</p>
+        <h3>制度与法制</h3>
         <div class="comparison-table">
         <table>
-        <thead><tr><th>词条</th><th>一句话定义</th><th>展开</th></tr></thead>
+        <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
         <tbody>
-        <tr><td><strong>时期矩阵</strong></td><td>全史通的基础层：每个历史时期 × 11 个主题维度（机构/军政/税收/法律/生活/阶级/对外/物价/大事/人物/穿越），另有时期首页</td><td><a href="../quanshitong.html#dynasties">门户 · 探索朝代</a></td></tr>
-        <tr><td><strong>纵贯线索</strong></td><td>把 14 个时期的同一条制度线穿成一篇通史，每站回链对应朝代页——解决「13 座孤岛」问题</td><td><a href="tax-line.html">线索 01 · 赋税两千年</a></td></tr>
-        <tr><td><strong>重大事件深度专题</strong></td><td>单点钻透层：时间线拉直 / 人物决策摊开 / 史料层级标清，每期一个独立长页</td><td><a href="deep-topics.html">专题索引</a></td></tr>
-        <tr><td><strong>史料四层</strong></td><td>🟢 A 正史 / 🟡 B 存疑或伪书 / 🟠 C 小说话本 / 🔵 D 诗词记忆与学术新解。写进公开站点的内容必须先分层</td><td><a href="../song/jingkang.html#sec-6">靖康专题第六节</a></td></tr>
-        <tr><td><strong>100 倍扩充</strong></td><td>把「157 页 → 约 1.57 万页、8338 万字」拆成可复制的工程：生成器 + 统一模板 + 一键验收，而不是逐页注水</td><td><a href="roadmap.html">扩充路线图</a></td></tr>
+        <tr id="t-qin-1-1"><td><strong>什伍连坐</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>民户五家为伍、十家为什编组，一家犯罪不告发则同伍同什连带受罚，是秦律「轻罪重罚」的基层抓手。</td><td>睡虎地秦简、《史记·商君列传》</td><td><a href="../qin/law.html">秦 · 法律</a></td></tr>
+        <tr id="t-qin-1-2"><td><strong>口赋 / 刍藁</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>除按地收田租外，按户计口征人头税「口赋」，另征草料税「刍藁」，睡虎地秦简有具体标准。</td><td>睡虎地秦简《田律》</td><td><a href="../qin/tax.html">秦 · 税收</a></td></tr>
+        <tr id="t-qin-1-3"><td><strong>郡县制</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>废分封、行郡县，郡守县令由中央任免；前 221 年廷议之争后定型，为后世两千余年地方行政骨架。</td><td>《史记·秦始皇本纪》</td><td><a href="../qin/institution.html">秦 · 机构</a></td></tr>
+        <tr id="t-qin-1-4"><td><strong>虎符</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>调兵信物，剖为两半、右半在君左半在将，合符方能发兵；信陵君窃符救赵即其著名用例。</td><td>《史记》及秦虎符实物</td><td><a href="../qin/military.html">秦 · 军政</a></td></tr>
         </tbody></table>
         </div>
     </div>
-
-    <div class="section">
-        <h2>➕ 维护规则</h2>
+    <div class="section" id="vol-han">
+        <h2>📜 卷 03 · 汉 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">前 202 — 220</span></h2>
+        <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">承秦制而反之：田租轻、人头税重，法律由苛入宽。</p>
+        <h3>制度与法制</h3>
+        <div class="comparison-table">
+        <table>
+        <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
+        <tbody>
+        <tr id="t-han-1-1"><td><strong>算赋 / 口赋</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>汉代人头税：成人纳算赋、儿童纳口赋，与田租、徭役、兵役并列为农民四大负担。</td><td>《汉书·食货志》系统</td><td><a href="../han/tax.html">汉 · 税收</a></td></tr>
+        <tr id="t-han-1-2"><td><strong>田租十五税一 / 三十税一</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>汉高祖行十五税一，文帝时减为三十税一，东汉光武帝复三十税一；田租轻而人头税重是汉代赋役特点。</td><td>《汉书·食货志》</td><td><a href="../han/tax.html">汉 · 税收</a></td></tr>
+        <tr id="t-han-1-3"><td><strong>约法三章</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>前 206 年刘邦入关中「杀人者死，伤人及盗抵罪」，尽废秦苛法，是汉初休养生息的政治起点。</td><td>《史记·高祖本纪》</td><td><a href="../han/law.html">汉 · 法律</a></td></tr>
+        <tr id="t-han-1-4"><td><strong>《九章律》</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>萧何摭取秦律、增户兴厩三篇成九章，为汉律主体；站内页有「原文 + 白话」对照。</td><td>《汉书·刑法志》</td><td><a href="../han/law.html">汉 · 法律</a></td></tr>
+        <tr id="t-han-1-5"><td><strong>南北军</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>京师禁军分南军（卫尉统、守宫城）与北军（中尉统、守京城），是中央直属兵力的核心。</td><td>《汉书·百官公卿表》</td><td><a href="../han/military.html">汉 · 军政</a></td></tr>
+        </tbody></table>
+        </div>
+    </div>
+    <div class="section" id="vol-sanguo">
+        <h2>📜 卷 04 · 三国 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">220 — 280</span></h2>
+        <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">乱世里的制度实验：军粮、兵源、选官都被重新设计。</p>
+        <h3>制度与法制</h3>
+        <div class="comparison-table">
+        <table>
+        <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
+        <tbody>
+        <tr id="t-sanguo-1-1"><td><strong>屯田制</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>曹操募民或兵垦荒，分民屯与军屯，用官牛者官六民四，解决乱世军粮；站内页详列运作与成效。</td><td>《三国志·魏书》</td><td><a href="../sanguo/tax.html">三国 · 税收</a></td></tr>
+        <tr id="t-sanguo-1-2"><td><strong>世兵制（士家 / 军户）</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>兵户世代为兵、另立军籍不属郡县，社会地位低下，须放免方得平民身分。</td><td>《三国志》及历代兵制史料</td><td><a href="../sanguo/military.html">三国 · 军政</a></td></tr>
+        <tr id="t-sanguo-1-3"><td><strong>九品中正制</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>曹魏陈群所立，由中正按家世与行状评品第授官，成为魏晋南北朝主要选官制度。</td><td>《三国志·魏书·陈群传》</td><td><a href="../sanguo/institution.html">三国 · 机构</a></td></tr>
+        <tr id="t-sanguo-1-4"><td><strong>八议</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>《魏律》把议亲、议故等八类特权人物纳入减刑议罪范围，是法律儒家化的标志性条款。</td><td>《魏律》《晋律》相承</td><td><a href="../sanguo/law.html">三国 · 法律</a></td></tr>
+        </tbody></table>
+        </div>
+    </div>
+    <div class="section" id="vol-jin">
+        <h2>📜 卷 05 · 晋 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">265 — 420</span></h2>
+        <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">门阀与皇权共治，法律儒家化加深，田制试图给占田设上限。</p>
+        <h3>制度与法制</h3>
+        <div class="comparison-table">
+        <table>
+        <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
+        <tbody>
+        <tr id="t-jin-1-1"><td><strong>占田制</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>西晋按丁男丁女规定占田与课田亩数，试图在世家大族兼并之后重新划定小农份地。</td><td>《晋书·食货志》</td><td><a href="../jin/tax.html">晋 · 税收</a></td></tr>
+        <tr id="t-jin-1-2"><td><strong>品官占田荫客制</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>按官品高低限定可占田顷数与可荫庇佃客、衣食客户数，是门阀特权的法定化。</td><td>《晋书·食货志》</td><td><a href="../jin/tax.html">晋 · 税收</a></td></tr>
+        <tr id="t-jin-1-3"><td><strong>《晋律》与张斐、杜预注</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>泰始律文简约、儒家化加深，张斐杜预作注使律学成为专门学问，为南北朝律典范本。</td><td>《晋书·刑法志》</td><td><a href="../jin/law.html">晋 · 法律</a></td></tr>
+        <tr id="t-jin-1-4"><td><strong>门阀政治「王与马，共天下」</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>东晋皇权与士族共治，门下省崛起、三省雏形形成，相权结构因此改变。</td><td>《晋书·王敦传》</td><td><a href="../jin/institution.html">晋 · 机构</a></td></tr>
+        </tbody></table>
+        </div>
+    </div>
+    <div class="section" id="vol-nanbeichao">
+        <h2>📜 卷 06 · 南北朝 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">420 — 589</span></h2>
+        <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">北朝制度输出最强的一段：均田、府兵、律典都从这里长出来。</p>
+        <h3>制度与法制</h3>
+        <div class="comparison-table">
+        <table>
+        <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
+        <tbody>
+        <tr id="t-nanbeichao-1-1"><td><strong>均田制</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>北魏按丁口授露田、桑田，露田身死还官、桑田可传子孙，是隋唐田制的直接源头。</td><td>《魏书·食货志》</td><td><a href="../nanbeichao/tax.html">南北朝 · 税收</a></td></tr>
+        <tr id="t-nanbeichao-1-2"><td><strong>露田 / 桑田</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>均田制下的两类授田：露田种谷物、须还授；桑田种桑榆、可作世业。</td><td>《魏书·食货志》</td><td><a href="../nanbeichao/tax.html">南北朝 · 税收</a></td></tr>
+        <tr id="t-nanbeichao-1-3"><td><strong>府兵制（创立）</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>西魏宇文泰大统年间整合豪强部曲，设六柱国、二十四军，府兵与民籍分开；北周承之，隋唐再改造。参见 <a href="#vol-sui">隋卷</a>、<a href="#vol-tang">唐卷</a>。</td><td>《后魏书》《周书》；创于西魏北周</td><td><a href="../nanbeichao/military.html">南北朝 · 军政</a></td></tr>
+        <tr id="t-nanbeichao-1-4"><td><strong>重罪十条</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>《北齐律》把十类最重罪名单列、不得议减，后演为隋唐「十恶」。</td><td>《隋书·刑法志》</td><td><a href="../nanbeichao/law.html">南北朝 · 法律</a></td></tr>
+        </tbody></table>
+        </div>
+    </div>
+    <div class="section" id="vol-sui">
+        <h2>📜 卷 07 · 隋 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">581 — 618</span></h2>
+        <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">整合魏晋南北朝三百年制度实验，定型为三省六部与《开皇律》。</p>
+        <h3>制度与法制</h3>
+        <div class="comparison-table">
+        <table>
+        <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
+        <tbody>
+        <tr id="t-sui-1-1"><td><strong>三省六部制（确立）</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>隋文帝整合魏晋以来尚书、中书、门下三省，尚书省下分六部；唐再完善为「中书出令、门下封驳、尚书执行」。参见 <a href="#vol-tang">唐卷</a>。</td><td>人民网《中国古代行政级别》；确立于隋、完善于唐</td><td><a href="../sui/institution.html">隋 · 机构</a></td></tr>
+        <tr id="t-sui-1-2"><td><strong>《开皇律》</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>隋文帝删繁就简，定十二篇、五刑，废前代酷刑，为《唐律疏议》直接蓝本。</td><td>《隋书·刑法志》</td><td><a href="../sui/law.html">隋 · 法律</a></td></tr>
+        <tr id="t-sui-1-3"><td><strong>府兵制（改造）</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>隋改骠骑府、后为鹰扬府，军士编入户籍、从事生产，兵农合一、中央集权在军制上加强。</td><td>《隋书》兵志系统</td><td><a href="../sui/military.html">隋 · 军政</a></td></tr>
+        <tr id="t-sui-1-4"><td><strong>均田制（承袭）</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>沿用北朝均田、按丁授田，是租庸调成立的前提。参见 <a href="#vol-nanbeichao">南北朝卷</a>、<a href="#vol-tang">唐卷</a>。</td><td>《隋书·食货志》</td><td><a href="../sui/tax.html">隋 · 税收</a></td></tr>
+        </tbody></table>
+        </div>
+    </div>
+    <div class="section" id="vol-tang">
+        <h2>📜 卷 08 · 唐 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">618 — 907</span></h2>
+        <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">租庸调与两税法的分水岭，也是中华法系成典的朝代。</p>
+        <h3>制度与法制</h3>
+        <div class="comparison-table">
+        <table>
+        <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
+        <tbody>
+        <tr id="t-tang-1-1"><td><strong>租庸调</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>每丁年纳粟二石为租、绢二丈绵三两为调、服役二十日（可纳绢代役）为庸；隋开皇二年初行，唐武德七年定制，以均田为前提。</td><td>两《唐书·食货志》；隋已初行、唐前期定型</td><td><a href="../tang/tax.html">唐 · 税收</a></td></tr>
+        <tr id="t-tang-1-2"><td><strong>两税法</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>建中元年（780）杨炎建议：按资产与土地定税，夏秋两次征收，「户无主客，以见居为簿；人无丁中，以贫富为差」。五代、宋沿袭，参见 <a href="#vol-wudai">五代卷</a>、<a href="#vol-song">宋卷</a>。</td><td>《旧唐书·杨炎传》；纵贯线索另有全线梳理</td><td><a href="tax-line.html">线索 01 · 赋税两千年</a></td></tr>
+        <tr id="t-tang-1-3"><td><strong>《唐律疏议》</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>律文与「疏议」合编，十二篇、五刑、十恶，是中华法系现存最完整的成文法典。</td><td>现存《唐律疏议》</td><td><a href="../tang/law.html">唐 · 法律</a></td></tr>
+        <tr id="t-tang-1-4"><td><strong>封驳</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>门下省审核诏令、认为不当可驳还重拟，是三省分权中「审议」一环的关键。</td><td>《唐六典》《贞观政要》</td><td><a href="../tang/institution.html">唐 · 机构</a></td></tr>
+        <tr id="t-tang-1-5"><td><strong>府兵制（鼎盛与瓦解）</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>唐初六百三十四折冲府，「兵散于府，将归于朝」；均田瓦解后府兵逃亡殆尽，转行募兵。参见 <a href="#vol-nanbeichao">南北朝卷</a>。</td><td>《新唐书·兵志》</td><td><a href="../tang/military.html">唐 · 军政</a></td></tr>
+        </tbody></table>
+        </div>
+    </div>
+    <div class="section" id="vol-wudai">
+        <h2>📜 卷 09 · 五代 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">907 — 960</span></h2>
+        <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">武人当政，制度名义承唐、实权在禁军。</p>
+        <h3>制度与法制</h3>
+        <div class="comparison-table">
+        <table>
+        <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
+        <tbody>
+        <tr id="t-wudai-1-1"><td><strong>两税法（承袭）</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>唐末五代田税仍以夏秋两征为正税，另有身丁税、盐税等附加。参见 <a href="#vol-tang">唐卷</a> 两税法。</td><td>《旧五代史》食货系统</td><td><a href="../wudai/tax.html">五代 · 税收</a></td></tr>
+        <tr id="t-wudai-1-2"><td><strong>禁军与后周改革</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>柴荣整编禁军、选精壮入殿前司，把地方精兵收归中央，为宋禁军体制前身。</td><td>《旧五代史》《资治通鉴》</td><td><a href="../wudai/military.html">五代 · 军政</a></td></tr>
+        <tr id="t-wudai-1-3"><td><strong>《大周刑统》</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>后周以唐律为底编成「刑统」，是《宋刑统》的直接依据。参见 <a href="#vol-song">宋卷</a>。</td><td>《旧五代史·刑法志》</td><td><a href="../wudai/law.html">五代 · 法律</a></td></tr>
+        </tbody></table>
+        </div>
+    </div>
+    <div class="section" id="vol-song">
+        <h2>📜 卷 10 · 宋 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">960 — 1279</span></h2>
+        <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">本卷最厚：制度术语 + 靖康专题概念专章。读者最常问的两条都在下面第二个表。</p>
+        <h3>制度与法制</h3>
+        <div class="comparison-table">
+        <table>
+        <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
+        <tbody>
+        <tr id="t-song-1-1"><td><strong>两税 / 身丁税</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>宋承唐两税法为正税，另存身丁钱米及繁多杂税，站内页有「役外加役」的具体负担。</td><td>《宋史·食货志》</td><td><a href="../song/tax.html">宋 · 税收</a></td></tr>
+        <tr id="t-song-1-2"><td><strong>三衙与更戍法</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>禁军由殿前司、侍卫马军司、步军司分统，统兵权与调兵权分离；更戍法使「兵不识将、将不专兵」。</td><td>《宋史·兵志》</td><td><a href="../song/military.html">宋 · 军政</a></td></tr>
+        <tr id="t-song-1-3"><td><strong>二府三司</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>中书门下与枢密院分掌政、军，三司使掌财政，相权被一分为三。</td><td>《宋史·职官志》；人民日报客户端制度举要</td><td><a href="../song/institution.html">宋 · 机构</a></td></tr>
+        <tr id="t-song-1-4"><td><strong>《宋刑统》与凌迟入律</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>宋承《大周刑统》并首次刊版印行，凌迟在此期入律；站内页有五刑与从刑结构。</td><td>《宋史·刑法志》</td><td><a href="../song/law.html">宋 · 法律</a></td></tr>
+        </tbody></table>
+        </div>
+        <h3>靖康专题概念专章（第 01 期）</h3>
+        <div class="comparison-table">
+        <table>
+        <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
+        <tbody>
+        <tr id="t-song-2-1"><td><strong>牵羊礼</strong><br><span style="font-size:0.8em;">🟡 B 存疑 / 伪书</span></td><td>常误写「牵羊法」。战败之君肉袒牵羊、交付处置权的投降礼；「披羊裘、絷毡条」的靖康版本极可能是清末人把典故字面化后编造。</td><td>🟢 古礼见《左传》《史记》；🟡 靖康细节出《靖康稗史·呻吟语》，杨君 2023 证伪</td><td><a href="../song/jingkang.html#concept-qianyang">概念详解一</a></td></tr>
+        <tr id="t-song-2-2"><td><strong>肉袒牵羊</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>脱上衣、牵羊（自比祭品）、把茅（纳贡）、面缚、衔璧、舆榇，源于古丧礼的整套亡国之礼。</td><td>《史记·宋微子世家》《左传·宣公十二年》</td><td><a href="../song/jingkang.html#concept-qianyang">A.1 节</a></td></tr>
+        <tr id="t-song-2-3"><td><strong>昏德公 / 重昏侯</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>金太宗给徽宗、钦宗的侮辱性封号；这才是正史里留档案的羞辱。</td><td>《金史·太宗纪》《宋史》</td><td><a href="../song/jingkang.html#concept-qianyang">A.2 节</a></td></tr>
+        <tr id="t-song-2-4"><td><strong>六甲法 / 遁甲</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>召请六甲神将、隐形神兵的道教方术；郭京用它令守军尽下、大开宣化门，直接导致开封城破。</td><td>《宋史·钦宗本纪》《宋史·孙傅传》《三朝北盟会编》</td><td><a href="../song/jingkang.html#concept-liujia">概念详解二</a></td></tr>
+        <tr id="t-song-2-5"><td><strong>六丁六甲</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>甲子 / 甲戌 / 甲申 / 甲午 / 甲辰 / 甲寅六阳神与六丁六阴神，共十二位道教护法神将。</td><td>《宋史·律历志》《后汉书》及道经</td><td><a href="../song/jingkang.html#concept-liujia">B.1 节</a></td></tr>
+        <tr id="t-song-2-6"><td><strong>《靖康稗史》</strong><br><span style="font-size:0.8em;">🟡 B 存疑 / 伪书</span></td><td>号称南宋确庵 / 耐庵编的「稗史七种」，1892 年由谢家福首次拿出；沿袭 1879 年袁祖安本《会编》独有错字，近年多判为清末伪书。</td><td>崔文印 1988 笺证推为信史 / 杨君 2023 证伪，两派并列</td><td><a href="../song/jingkang.html#sec-6">史料辨析</a></td></tr>
+        <tr id="t-song-2-7"><td><strong>大索金帛</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>城破后金人下令全城搜刮金银、熔铜器佛像、籍没权贵家产，仍不足数。</td><td>《宋史·钦宗本纪》「甲子，大索金帛」</td><td><a href="../song/jingkang.html#sec-4">第四节</a></td></tr>
+        <tr id="t-song-2-8"><td><strong>海上之盟</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>1120 年宋金约定夹攻辽国；宋军攻燕京失利，让金人看清「富而不强」。</td><td>《三朝北盟会编》《宋史》</td><td><a href="../song/jingkang.html#sec-1">第一节</a></td></tr>
+        </tbody></table>
+        </div>
+    </div>
+    <div class="section" id="vol-yuan">
+        <h2>📜 卷 11 · 元 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">1271 — 1368</span></h2>
+        <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">草原传统与中原制度并行，南北异制、蒙汉异法。</p>
+        <h3>制度与法制</h3>
+        <div class="comparison-table">
+        <table>
+        <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
+        <tbody>
+        <tr id="t-yuan-1-1"><td><strong>千户制</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>蒙古军政合一的十进制编制（十户、百户、千户、万户），千户那颜领兵并治民。</td><td>《元朝秘史》《元史·兵志》</td><td><a href="../yuan/military.html">元 · 军政</a></td></tr>
+        <tr id="t-yuan-1-2"><td><strong>怯薛军</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>大汗嫡系宿卫，兼护卫、家事与近侍，成员多出自贵族子弟，是元代仕进的重要途径。</td><td>《元史·兵志》</td><td><a href="../yuan/military.html">元 · 军政</a></td></tr>
+        <tr id="t-yuan-1-3"><td><strong>科差（丝料 / 包银）</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>税粮之外按户等征丝与银，与「税粮」并行；元朝赋役南北异制，北方丁税地税、南方夏税秋粮。</td><td>《元史·食货志》</td><td><a href="../yuan/tax.html">元 · 税收</a></td></tr>
+        <tr id="t-yuan-1-4"><td><strong>《大札撒》与同罪异罚</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>蒙古习惯法汇编；元代司法存在蒙汉有别的「同罪异罚」，站内页有原文 + 白话对照。</td><td>《元史·刑法志》</td><td><a href="../yuan/law.html">元 · 法律</a></td></tr>
+        </tbody></table>
+        </div>
+    </div>
+    <div class="section" id="vol-ming">
+        <h2>📜 卷 12 · 明 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">1368 — 1644</span></h2>
+        <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">册籍治国：鱼鳞图册管地、黄册管人，赋役最终折银合并。</p>
+        <h3>制度与法制</h3>
+        <div class="comparison-table">
+        <table>
+        <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
+        <tbody>
+        <tr id="t-ming-1-1"><td><strong>鱼鳞图册</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>逐田丈量绘图编号、记业主与四至，作为田赋依据，因图状如鱼鳞得名。</td><td>《明史·食货志》</td><td><a href="../ming/tax.html">明 · 税收</a></td></tr>
+        <tr id="t-ming-1-2"><td><strong>黄册制度</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>按户登载丁口、田宅、赋役，十年一造；与鱼鳞图册「一管地、一管人」相配。</td><td>《明史·食货志》</td><td><a href="../ming/tax.html">明 · 税收</a></td></tr>
+        <tr id="t-ming-1-3"><td><strong>一条鞭法</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>嘉靖十年（1530）试行、万历九年（1581）张居正推广全国：田赋、徭役、杂税并为一条，折银按人丁与田亩分担。</td><td>《明史·食货志》；纵贯线索另有全线梳理</td><td><a href="tax-line.html">线索 01 · 赋税两千年</a></td></tr>
+        <tr id="t-ming-1-4"><td><strong>卫所制</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>5600 人为一卫、1120 人为千户所、112 人为百户所；军籍世袭、屯田自养，五军都督府统兵而兵部调兵。</td><td>《明史·兵志》；人民日报客户端兵制梳理</td><td><a href="../ming/military.html">明 · 军政</a></td></tr>
+        <tr id="t-ming-1-5"><td><strong>内阁（废丞相后）</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>明太祖废丞相、六部直属皇帝；永乐设内阁为咨政机构，后演为行政中枢，首辅权重。</td><td>《明史·职官志》；人民网制度举要</td><td><a href="../ming/institution.html">明 · 机构</a></td></tr>
+        </tbody></table>
+        </div>
+    </div>
+    <div class="section" id="vol-qing">
+        <h2>📜 卷 13 · 清 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">1644 — 1912</span></h2>
+        <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">人头税在此终结，皇权直属机构也在此走到顶点。</p>
+        <h3>制度与法制</h3>
+        <div class="comparison-table">
+        <table>
+        <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
+        <tbody>
+        <tr id="t-qing-1-1"><td><strong>摊丁入亩 / 地丁银</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>康熙五十一年（1712）「滋生人丁永不加赋」固定丁银总额；雍正元年（1723）起把丁银摊入田亩、按地征税，延续两千年的人头税由此废止。</td><td>《清史稿·食货志》；站内页有分省推行时间线</td><td><a href="../qing/tax.html">清 · 税收</a></td></tr>
+        <tr id="t-qing-1-2"><td><strong>八旗</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>努尔哈赤 1615 年编满、蒙、汉为八旗，军政合一、平时为民战时为兵；入关后另募汉人建绿营。</td><td>《清史稿·兵志》</td><td><a href="../qing/military.html">清 · 军政</a></td></tr>
+        <tr id="t-qing-1-3"><td><strong>军机处</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>雍正七年（1729）因用兵西北设军机房，后总揽军政、完全直属皇帝，形式上始终为临时机构。</td><td>《清史稿·职官志》</td><td><a href="../qing/institution.html">清 · 机构</a></td></tr>
+        <tr id="t-qing-1-4"><td><strong>密折制度</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>官员以密封折子直达御前、皇帝朱批返回，绕过常规题奏渠道，是皇权直达地方的信息通道。</td><td>《清史稿》及现存朱批奏折</td><td><a href="../qing/institution.html">清 · 机构</a></td></tr>
+        </tbody></table>
+        </div>
+    </div>
+    <div class="section" id="vol-minguo">
+        <h2>📜 卷 14 · 民国 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">1912 — 1949</span></h2>
+        <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">从帝制到共和：税权、军制、宪法性文件全部重造。</p>
+        <h3>制度与法制</h3>
+        <div class="comparison-table">
+        <table>
+        <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
+        <tbody>
+        <tr id="t-minguo-1-1"><td><strong>关税自主</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>晚清协定关税使税率受不平等条约约束；南京国民政府时期逐步收回关税自主权，站内页有艰难历程与成果。</td><td>民国财政史；站内页有过程梳理</td><td><a href="../minguo/tax.html">民国 · 税收</a></td></tr>
+        <tr id="t-minguo-1-2"><td><strong>盐税</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>民国大宗财源之一，曾作外债担保、由盐务稽核机构征解。</td><td>民国财政史</td><td><a href="../minguo/tax.html">民国 · 税收</a></td></tr>
+        <tr id="t-minguo-1-3"><td><strong>北洋六镇</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>清末新军编成六镇（师），镇—协—标—营—队—排—棚，是北洋军的编制骨干。</td><td>新军营制章程；站内页有编制表</td><td><a href="../minguo/military.html">民国 · 军政</a></td></tr>
+        <tr id="t-minguo-1-4"><td><strong>《中华民国临时约法》</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>1912 年 3 月公布，改总统制为责任内阁制，是民国第一部宪法性文件。</td><td>约法原文；站内页有主要内容</td><td><a href="../minguo/institution.html">民国 · 机构</a></td></tr>
+        <tr id="t-minguo-1-5"><td><strong>六法全书</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>宪法、民法、刑法、民事诉讼法、刑事诉讼法与行政法（或商法）构成的成文法体系，是清末修律以来的立法成果。</td><td>民国立法史；站内页有分科说明</td><td><a href="../minguo/law.html">民国 · 法律</a></td></tr>
+        </tbody></table>
+        </div>
+    </div>
+    <div class="section" id="vol-common">
+        <h2>📜 附卷 · 跨卷通用 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">不属于任何一朝</span></h2>
+        <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">全站结构术语：描述「知识库怎么组织」，不是史料，因此单列一卷，不硬塞进朝代。</p>
+        <h3>全站结构</h3>
+        <div class="comparison-table">
+        <table>
+        <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
+        <tbody>
+        <tr id="t-common-1-1"><td><strong>时期矩阵</strong><br><span style="font-size:0.8em;">🧭 全站结构</span></td><td>全史通的基础层：每个历史时期 × 11 个主题维度（机构 / 军政 / 税收 / 法律 / 生活 / 阶级 / 对外 / 物价 / 大事 / 人物 / 穿越），另有时期首页。</td><td>全站结构</td><td><a href="../quanshitong.html#dynasties">门户 · 探索朝代</a></td></tr>
+        <tr id="t-common-1-2"><td><strong>纵贯线索</strong><br><span style="font-size:0.8em;">🧭 全站结构</span></td><td>把 14 个时期的同一条制度线穿成一篇通史，每站回链对应朝代页——解决「13 座孤岛」问题。</td><td>全站结构</td><td><a href="tax-line.html">线索 01 · 赋税两千年</a></td></tr>
+        <tr id="t-common-1-3"><td><strong>重大事件深度专题</strong><br><span style="font-size:0.8em;">🧭 全站结构</span></td><td>单点钻透层：时间线拉直 / 人物决策摊开 / 史料层级标清，每期一个独立长页。</td><td>全站结构</td><td><a href="deep-topics.html">专题索引</a></td></tr>
+        <tr id="t-common-1-4"><td><strong>史料四层</strong><br><span style="font-size:0.8em;">🧭 全站结构</span></td><td>🟢 A 正史 / 🟡 B 存疑或伪书 / 🟠 C 小说话本 / 🔵 D 后世记忆与学术新解。写进公开站点的内容必须先分层。</td><td>全站结构（方法论）</td><td><a href="../song/jingkang.html#sec-6">靖康专题第六节</a></td></tr>
+        <tr id="t-common-1-5"><td><strong>100 倍扩充</strong><br><span style="font-size:0.8em;">🧭 全站结构</span></td><td>把「157 页 → 约 1.57 万页、8338 万字」拆成可复制的工程：生成器 + 统一模板 + 一键验收，而不是逐页注水。</td><td>全站结构（工程）</td><td><a href="roadmap.html">扩充路线图</a></td></tr>
+        </tbody></table>
+        </div>
+    </div>
+    <div class="section" id="level-index">
+        <h2>⚖️ 按史料层级查（同一批词条的第二种视图）</h2>
+        <p style="color:var(--text-gray);font-size:0.92em;">朝代卷把词分开了，这里把它们按可信度重新聚起来。点词条名跳回上面的朝代卷。</p>
+        <div class="comparison-table">
+        <table>
+        <thead><tr><th>层级</th><th>怎么读</th><th>该层词条（含补充示例）</th></tr></thead>
+        <tbody>
+        <tr><td><strong>🟢 A 正史</strong><br><span style="font-size:0.85em;">64 项</span></td><td>正史、律典、简牍与制度史可考，可放心引用</td><td style="line-height:2;"><a href="#t-xianqin-1-2">初税亩</a><span style="color:var(--text-gray);font-size:0.8em;">(先秦)</span> · <a href="#t-xianqin-1-3">分封制 / 宗法制</a><span style="color:var(--text-gray);font-size:0.8em;">(先秦)</span> · <a href="#t-xianqin-1-4">铸刑书</a><span style="color:var(--text-gray);font-size:0.8em;">(先秦)</span> · <a href="#t-qin-1-1">什伍连坐</a><span style="color:var(--text-gray);font-size:0.8em;">(秦)</span> · <a href="#t-qin-1-2">口赋 / 刍藁</a><span style="color:var(--text-gray);font-size:0.8em;">(秦)</span> · <a href="#t-qin-1-3">郡县制</a><span style="color:var(--text-gray);font-size:0.8em;">(秦)</span> · <a href="#t-qin-1-4">虎符</a><span style="color:var(--text-gray);font-size:0.8em;">(秦)</span> · <a href="#t-han-1-1">算赋 / 口赋</a><span style="color:var(--text-gray);font-size:0.8em;">(汉)</span> · <a href="#t-han-1-2">田租十五税一 / 三十税一</a><span style="color:var(--text-gray);font-size:0.8em;">(汉)</span> · <a href="#t-han-1-3">约法三章</a><span style="color:var(--text-gray);font-size:0.8em;">(汉)</span> · <a href="#t-han-1-4">《九章律》</a><span style="color:var(--text-gray);font-size:0.8em;">(汉)</span> · <a href="#t-han-1-5">南北军</a><span style="color:var(--text-gray);font-size:0.8em;">(汉)</span> · <a href="#t-sanguo-1-1">屯田制</a><span style="color:var(--text-gray);font-size:0.8em;">(三国)</span> · <a href="#t-sanguo-1-2">世兵制（士家 / 军户）</a><span style="color:var(--text-gray);font-size:0.8em;">(三国)</span> · <a href="#t-sanguo-1-3">九品中正制</a><span style="color:var(--text-gray);font-size:0.8em;">(三国)</span> · <a href="#t-sanguo-1-4">八议</a><span style="color:var(--text-gray);font-size:0.8em;">(三国)</span> · <a href="#t-jin-1-1">占田制</a><span style="color:var(--text-gray);font-size:0.8em;">(晋)</span> · <a href="#t-jin-1-2">品官占田荫客制</a><span style="color:var(--text-gray);font-size:0.8em;">(晋)</span> · <a href="#t-jin-1-3">《晋律》与张斐、杜预注</a><span style="color:var(--text-gray);font-size:0.8em;">(晋)</span> · <a href="#t-jin-1-4">门阀政治「王与马，共天下」</a><span style="color:var(--text-gray);font-size:0.8em;">(晋)</span> · <a href="#t-nanbeichao-1-1">均田制</a><span style="color:var(--text-gray);font-size:0.8em;">(南北朝)</span> · <a href="#t-nanbeichao-1-2">露田 / 桑田</a><span style="color:var(--text-gray);font-size:0.8em;">(南北朝)</span> · <a href="#t-nanbeichao-1-3">府兵制（创立）</a><span style="color:var(--text-gray);font-size:0.8em;">(南北朝)</span> · <a href="#t-nanbeichao-1-4">重罪十条</a><span style="color:var(--text-gray);font-size:0.8em;">(南北朝)</span> · <a href="#t-sui-1-1">三省六部制（确立）</a><span style="color:var(--text-gray);font-size:0.8em;">(隋)</span> · <a href="#t-sui-1-2">《开皇律》</a><span style="color:var(--text-gray);font-size:0.8em;">(隋)</span> · <a href="#t-sui-1-3">府兵制（改造）</a><span style="color:var(--text-gray);font-size:0.8em;">(隋)</span> · <a href="#t-sui-1-4">均田制（承袭）</a><span style="color:var(--text-gray);font-size:0.8em;">(隋)</span> · <a href="#t-tang-1-1">租庸调</a><span style="color:var(--text-gray);font-size:0.8em;">(唐)</span> · <a href="#t-tang-1-2">两税法</a><span style="color:var(--text-gray);font-size:0.8em;">(唐)</span> · <a href="#t-tang-1-3">《唐律疏议》</a><span style="color:var(--text-gray);font-size:0.8em;">(唐)</span> · <a href="#t-tang-1-4">封驳</a><span style="color:var(--text-gray);font-size:0.8em;">(唐)</span> · <a href="#t-tang-1-5">府兵制（鼎盛与瓦解）</a><span style="color:var(--text-gray);font-size:0.8em;">(唐)</span> · <a href="#t-wudai-1-1">两税法（承袭）</a><span style="color:var(--text-gray);font-size:0.8em;">(五代)</span> · <a href="#t-wudai-1-2">禁军与后周改革</a><span style="color:var(--text-gray);font-size:0.8em;">(五代)</span> · <a href="#t-wudai-1-3">《大周刑统》</a><span style="color:var(--text-gray);font-size:0.8em;">(五代)</span> · <a href="#t-song-1-1">两税 / 身丁税</a><span style="color:var(--text-gray);font-size:0.8em;">(宋)</span> · <a href="#t-song-1-2">三衙与更戍法</a><span style="color:var(--text-gray);font-size:0.8em;">(宋)</span> · <a href="#t-song-1-3">二府三司</a><span style="color:var(--text-gray);font-size:0.8em;">(宋)</span> · <a href="#t-song-1-4">《宋刑统》与凌迟入律</a><span style="color:var(--text-gray);font-size:0.8em;">(宋)</span> · <a href="#t-song-2-2">肉袒牵羊</a><span style="color:var(--text-gray);font-size:0.8em;">(宋)</span> · <a href="#t-song-2-3">昏德公 / 重昏侯</a><span style="color:var(--text-gray);font-size:0.8em;">(宋)</span> · <a href="#t-song-2-4">六甲法 / 遁甲</a><span style="color:var(--text-gray);font-size:0.8em;">(宋)</span> · <a href="#t-song-2-5">六丁六甲</a><span style="color:var(--text-gray);font-size:0.8em;">(宋)</span> · <a href="#t-song-2-7">大索金帛</a><span style="color:var(--text-gray);font-size:0.8em;">(宋)</span> · <a href="#t-song-2-8">海上之盟</a><span style="color:var(--text-gray);font-size:0.8em;">(宋)</span> · <a href="#t-yuan-1-1">千户制</a><span style="color:var(--text-gray);font-size:0.8em;">(元)</span> · <a href="#t-yuan-1-2">怯薛军</a><span style="color:var(--text-gray);font-size:0.8em;">(元)</span> · <a href="#t-yuan-1-3">科差（丝料 / 包银）</a><span style="color:var(--text-gray);font-size:0.8em;">(元)</span> · <a href="#t-yuan-1-4">《大札撒》与同罪异罚</a><span style="color:var(--text-gray);font-size:0.8em;">(元)</span> · <a href="#t-ming-1-1">鱼鳞图册</a><span style="color:var(--text-gray);font-size:0.8em;">(明)</span> · <a href="#t-ming-1-2">黄册制度</a><span style="color:var(--text-gray);font-size:0.8em;">(明)</span> · <a href="#t-ming-1-3">一条鞭法</a><span style="color:var(--text-gray);font-size:0.8em;">(明)</span> · <a href="#t-ming-1-4">卫所制</a><span style="color:var(--text-gray);font-size:0.8em;">(明)</span> · <a href="#t-ming-1-5">内阁（废丞相后）</a><span style="color:var(--text-gray);font-size:0.8em;">(明)</span> · <a href="#t-qing-1-1">摊丁入亩 / 地丁银</a><span style="color:var(--text-gray);font-size:0.8em;">(清)</span> · <a href="#t-qing-1-2">八旗</a><span style="color:var(--text-gray);font-size:0.8em;">(清)</span> · <a href="#t-qing-1-3">军机处</a><span style="color:var(--text-gray);font-size:0.8em;">(清)</span> · <a href="#t-qing-1-4">密折制度</a><span style="color:var(--text-gray);font-size:0.8em;">(清)</span> · <a href="#t-minguo-1-1">关税自主</a><span style="color:var(--text-gray);font-size:0.8em;">(民国)</span> · <a href="#t-minguo-1-2">盐税</a><span style="color:var(--text-gray);font-size:0.8em;">(民国)</span> · <a href="#t-minguo-1-3">北洋六镇</a><span style="color:var(--text-gray);font-size:0.8em;">(民国)</span> · <a href="#t-minguo-1-4">《中华民国临时约法》</a><span style="color:var(--text-gray);font-size:0.8em;">(民国)</span> · <a href="#t-minguo-1-5">六法全书</a><span style="color:var(--text-gray);font-size:0.8em;">(民国)</span></td></tr>
+        <tr><td><strong>🟡 B 存疑 / 伪书</strong><br><span style="font-size:0.85em;">3 项</span></td><td>存疑记载或近年被证伪的伪书；只作「据某书」呈现，不可当史实</td><td style="line-height:2;"><a href="#t-xianqin-1-1">井田制</a><span style="color:var(--text-gray);font-size:0.8em;">(先秦)</span> · <a href="#t-song-2-1">牵羊礼</a><span style="color:var(--text-gray);font-size:0.8em;">(宋)</span> · <a href="#t-song-2-6">《靖康稗史》</a><span style="color:var(--text-gray);font-size:0.8em;">(宋)</span></td></tr>
+        <tr><td><strong>🟠 C 小说话本</strong><br><span style="font-size:0.85em;">2 项</span></td><td>小说话本与文学演绎，不作史实，仅用于说明传说如何形成</td><td style="line-height:2;"><a href="../song/jingkang.html#sec-6">徽宗被焚尸做灯油、钦宗打马球被踩死</a><span style="color:var(--text-gray);font-size:0.8em;">（出《南烬纪闻》《大宋宣和遗事》等话本，C 级，正史只记二帝病卒）</span> · <a href="../song/jingkang.html#sec-6">《大宋宣和遗事》的靖康叙事</a><span style="color:var(--text-gray);font-size:0.8em;">（宋元话本，属文学演绎而非史料）</span></td></tr>
+        <tr><td><strong>🔵 D 后世记忆 / 学术新解</strong><br><span style="font-size:0.85em;">2 项</span></td><td>后世记忆、诗词符号与当代学术新解，需标明争议</td><td style="line-height:2;"><a href="../song/jingkang.html#sec-6">《满江红》「靖康耻，犹未雪」</a><span style="color:var(--text-gray);font-size:0.8em;">（作者归属学界长期争议（余嘉锡 / 夏承焘质疑），属集体记忆符号）</span> · <a href="../song/jingkang.html#sec-6">杨君 2023 对《靖康稗史》的证伪</a><span style="color:var(--text-gray);font-size:0.8em;">（当代学术新解，与崔文印 1988 旧说并列）</span></td></tr>
+        <tr><td><strong>🧭 全站结构</strong><br><span style="font-size:0.85em;">5 项</span></td><td>描述知识库自身的结构与方法，不是史料</td><td style="line-height:2;"><a href="#t-common-1-1">时期矩阵</a><span style="color:var(--text-gray);font-size:0.8em;">(跨卷通用)</span> · <a href="#t-common-1-2">纵贯线索</a><span style="color:var(--text-gray);font-size:0.8em;">(跨卷通用)</span> · <a href="#t-common-1-3">重大事件深度专题</a><span style="color:var(--text-gray);font-size:0.8em;">(跨卷通用)</span> · <a href="#t-common-1-4">史料四层</a><span style="color:var(--text-gray);font-size:0.8em;">(跨卷通用)</span> · <a href="#t-common-1-5">100 倍扩充</a><span style="color:var(--text-gray);font-size:0.8em;">(跨卷通用)</span></td></tr>
+        </tbody></table>
+        </div>
         <div class="example-box">
-            <h4>💡 新增专题时只需三步（这就是「快而不乱」）</h4>
-            <p>① 新概念按「词条 / 一句话定义 / 出处与层级 / 展开回链」四列追加到上表，<strong>不新造页面样式</strong>；<br>
-            ② 专题页统一用 <code>common.css + 目录 styles.css + common.js</code>，统一面包屑、速查卡、页内目录、页脚三返回；<br>
-            ③ 写完跑一次 <code>python ops/kb_check.py</code>，链接、锚点、闭合、占位符、元数据一次验完再推。</p>
+            <h4>💡 这一层最想留下的一课</h4>
+            <p>「牵羊礼」与「六甲法」看起来都是靖康故事里的怪力乱神，但前者出自清末伪书、后者白纸黑字在《宋史·钦宗本纪》里。<strong>不分层，就会把小说当档案。</strong></p>
+        </div>
+    </div>
+
+    <div class="section" id="maintain">
+        <h2>➕ 维护规则（快而不乱）</h2>
+        <div class="example-box">
+            <h4>💡 新增词条只需三步</h4>
+            <p>① 在 <code>ops/gen_glossary.py</code> 的 <code>VOLUMES</code> 里，找到对应朝代卷，按「词条 / 定义 / 出处 / 层级 / 回链」追加一行，<strong>不新造页面样式</strong>；<br>
+            ② 重跑 <code>python ops/gen_glossary.py</code>，页面、词条总数、分卷导航、层级交叉视图会一起重新生成（避免手写数字对不上）；<br>
+            ③ 跑 <code>python ops/kb_check.py --strict atlas/glossary.html</code> 验完链接、锚点、闭合、占位符再推。</p>
+        </div>
+        <div class="definition-box">
+            <h4>📝 归卷判定（遇到跨界词怎么办）</h4>
+            <p>制度在哪个朝代<strong>首创或定型</strong>就归哪卷，后续朝代只写「参见」不重复定义；跨整条时间轴的结构词归「跨卷通用」；一个词若同时有古礼与后世伪托两层（如牵羊礼），在出处列把两层都写出来，层级按「靖康细节」这一层取。</p>
         </div>
     </div>
 
@@ -96,7 +343,7 @@
         </div>
         <div class="copyright">
             <p>飞飞的知识库 · 全史通 · 统一导航层</p>
-            <p>新增于 2026 年 12 月 9 日 · 与时期矩阵、深度专题共用同一套样式与面包屑</p>
+            <p>按朝代分卷于 2026 年 12 月 9 日 · 与时期矩阵、纵贯线索、深度专题共用同一套样式与面包屑</p>
         </div>
     </div>
     <script src="../common.js"></script>
