@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>知识库状态快照 · 2026-12-09 | 飞飞的知识库</title>
+    <link rel="icon" type="image/png" href="../icons/icon-192.png">
+    <link rel="stylesheet" href="../kb-core.css">
+    <link rel="stylesheet" href="../kb-article.css">
+</head>
+<body>
+<div class="article-container">
+    <article class="article-content">
+        <p><a href="../index.html">&larr; 返回知识库</a></p>
+
+        <h1>知识库状态快照 · 2026-12-09</h1>
+        <p><em>飞飞的知识库 · 运维自检 · 链路探针</em></p>
+
+        <h2>一、这一页为什么存在</h2>
+        <p>2026 年 11 月电脑重装后，本地凭据与部署链路是否仍然有效，不能靠配置文件推断。这一页是一次端到端的写权限测试：本地提交 &rarr; push 到 GitHub <code>main</code> &rarr; GitHub Pages 自动发布 &rarr; 线上回读比对。能在浏览器里打开这一页，就说明「新的知识还送得上来」。</p>
+        <p>自检标记：<code>KB-PING-20261209-A7F3</code>。本页不接入 <code>kb-registry.js</code>、不出现在任何导航与索引中，验证完成后可随时移除。</p>
+
+        <h2>二、盘点结论（2026-12-09，ISO W50）</h2>
+        <div class="table-wrapper"><table>
+            <tr><th>项目</th><th>状态</th></tr>
+            <tr><td>仓库</td><td><code>2389225682/quanshitong</code>，部署分支 <code>main</code></td></tr>
+            <tr><td>线上入口</td><td><code>2389225682.github.io/quanshitong/</code></td></tr>
+            <tr><td>最后一次更新</td><td>2026-10-01，<code>finance/weekly/2026-W39.html</code></td></tr>
+            <tr><td>停更时长</td><td>69 天</td></tr>
+            <tr><td>站点规模</td><td>205 个 HTML 文件，8 个注册模块</td></tr>
+            <tr><td>本地 / 远端一致性</td><td>一致（HEAD <code>b1e2930</code>）</td></tr>
+        </table></div>
+
+        <h2>三、待补清单</h2>
+        <ul>
+            <li>财经周报：W40 ~ W50，共 11 期</li>
+            <li>财经月报：2026-07、08、10、11</li>
+            <li>健康报告：2026-08 ~ 11（约定每月一次，目前仅 2026-07 一期）</li>
+            <li>全史通薄页面：清 11KB、南北朝 14KB、三国 16KB 等 12 个朝代 index 未达 25KB 目标</li>
+            <li>产品手册 v3.6 待办 T1（板块后台）/ T2（阅读器模式）/ T3（预测 vs 实际）未开始</li>
+        </ul>
+
+        <h2>四、判定标准</h2>
+        <div class="table-wrapper"><table>
+            <tr><th>检查项</th><th>通过条件</th></tr>
+            <tr><td>写权限</td><td><code>git push origin main</code> 返回成功，无认证失败</td></tr>
+            <tr><td>Pages 发布</td><td>本页 URL 返回 HTTP 200</td></tr>
+            <tr><td>内容一致</td><td>线上回读包含标记 <code>KB-PING-20261209-A7F3</code>，且字节数与本地一致</td></tr>
+            <tr><td>零污染</td><td>现有 205 个 HTML 与注册表均无改动</td></tr>
+        </table></div>
+
+        <p><small>本页为一次性链路探针，内容仅为状态记录，不构成投资建议或正式知识条目。</small></p>
+    </article>
+    <footer class="article-footer">飞飞的知识库 &middot; 运维自检<br><a href="../index.html">&larr; 返回知识库</a></footer>
+</div>
+<script src="../kb-article.js"></script>
+</body>
+</html>
