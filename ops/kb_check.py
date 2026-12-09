@@ -57,9 +57,11 @@ def check_file(p):
     # 3. 基础结构（仅对内容页要求；探针/首页等允许例外，故仅提示）
     if 'viewport' not in s:
         issues.append('缺 viewport（移动端）')
+    # 入口 / 门户页本身就是导航起点，按第 3 项「首页允许例外」的原意豁免
+    ENTRY_PAGES = {'index.html', 'quanshitong.html'}
     if 'common.css' not in s and not p.startswith('ops/'):
         issues.append('未引用 common.css')
-    if 'breadcrumb' not in s and not p.startswith('ops/'):
+    if 'breadcrumb' not in s and not p.startswith('ops/') and p not in ENTRY_PAGES:
         issues.append('缺 breadcrumb（返回路径）')
     # 4. 内链可达
     for h in re.findall(r'href="([^"]+)"', s):

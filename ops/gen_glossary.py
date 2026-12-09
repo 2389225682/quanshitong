@@ -5,10 +5,18 @@
 数据源：各时期 tax / military / institution / law 页中真实出现的制度术语，
         以及 song/jingkang.html 的概念专章。不新编史实。
 用法：  python ops/gen_glossary.py
-输出：  atlas/glossary.html
+输出：  atlas/glossary.html（总索引）
+        atlas/glossary-<卷id>.html（仅当该卷词条数达到 SPLIT_THRESHOLD 时自动生成）
+
+容量规则：单卷 ≥ 40 条即自动拆成独立子页。总页保留卷首入口与原 id 锚点，
+          从别处点「某某卷」不会失效；词条里的「参见 #vol-xxx」、分卷导航、
+          层级交叉视图的词条链接，全部由生成器按「该卷是否已拆」统一改写。
+
 新增词条只改下面 VOLUMES 里的 rows 并重跑，不手改 HTML。
+触发测试：build(volumes=副本, threshold=...) 可把产物写到临时目录验证，不污染仓库。
 """
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'atlas', 'glossary.html')
@@ -25,6 +33,62 @@ LEVEL = {
 def R(term, definition, cite, level, href, label):
     """一条词条：名称 / 一句话定义 / 出处 / 史料层级 / 回链 / 回链文字"""
     return (term, definition, cite, level, href, label)
+
+
+# ---------- 容量规则：单卷达到阈值自动拆独立子页 ----------
+SPLIT_THRESHOLD = 40          # 达到 40 条（含）即拆；用户 2026-12-09 定的规则
+GLOSSARY_MAIN = 'glossary.html'
+
+
+def vol_count(v):
+    """该卷词条总数"""
+    return sum(len(rows) for _, rows in v['tables'])
+
+
+def split_ids(volumes, threshold=SPLIT_THRESHOLD):
+    return {v['id'] for v in volumes if vol_count(v) >= threshold}
+
+
+def vol_href(vid, split):
+    """指向某一卷：拆了去子页，没拆留在总页锚点"""
+    return ('glossary-%s.html' % vid) if vid in split else ('#vol-%s' % vid)
+
+
+def term_href(vid, tid, split):
+    """指向某一条词条：拆了去子页对应 tr，没拆留总页锚点"""
+    return ('glossary-%s.html#%s' % (vid, tid)) if vid in split else ('#%s' % tid)
+
+
+def rewrite_vol_links(html, split, current=None, in_subpage=False):
+    """把词条定义里手写的 href="#vol-xxx" 改写为规范链接。
+    current=当前页所属卷 id；in_subpage=True 时，指向其他卷一律跨页到总页或对应子页
+    （因为子页里根本没有别的卷的 #vol-xxx 锚点，直接留页内锚点会变坏链）。"""
+    def rep(m):
+        vid = m.group(1)
+        if vid == current:
+            return 'href="#vol-%s"' % vid
+        if in_subpage:
+            return 'href="%s"' % (('glossary-%s.html' % vid) if vid in split
+                                  else ('glossary.html#vol-%s' % vid))
+        return 'href="%s"' % vol_href(vid, split)
+    return re.sub(r'href="#vol-([a-z0-9_-]+)"', rep, html)
+
+
+def render_tables(v, split, in_subpage=False):
+    """渲染一卷的全部词条表，总页与子页共用，保证 tr id 与链接口径一致。"""
+    out = []
+    for ti, (title, rows) in enumerate(v['tables']):
+        out.append('        <h3 id="tbl-%d">%s</h3>\n' % (ti + 1, title))
+        out.append('        <div class="comparison-table">\n        <table>\n')
+        out.append('        <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>\n        <tbody>\n')
+        for ri, (term, definition, cite, lv, href, label) in enumerate(rows, 1):
+            tid = 't-%s-%d-%d' % (v['id'], ti + 1, ri)
+            definition = rewrite_vol_links(definition, split, current=v['id'], in_subpage=in_subpage)
+            out.append('        <tr id="%s"><td><strong>%s</strong><br><span style="font-size:0.8em;">%s</span></td>'
+                       '<td>%s</td><td>%s</td><td><a href="%s">%s</a></td></tr>\n'
+                       % (tid, term, level_badge(lv), definition, cite, esc_link(href), label))
+        out.append('        </tbody></table>\n        </div>\n')
+    return ''.join(out)
 
 
 VOLUMES = [
@@ -253,14 +317,24 @@ def level_badge(lv):
     return '%s %s' % (e, name)
 
 
-def build():
-    # 统计（自动生成，避免手写错）
-    total = sum(len(rows) for v in VOLUMES for _, rows in v['tables'])
+def build(volumes=None, threshold=SPLIT_THRESHOLD):
+    """返回 {文件名: html}。volumes / threshold 仅供临时目录触发测试使用。"""
+    V = VOLUMES if volumes is None else volumes
+    split = split_ids(V, threshold)
+    total = sum(vol_count(v) for v in V)
     nav_links = []
-    for v in VOLUMES:
-        nav_links.append('<a href="#vol-%s">%s %s</a>' % (v['id'], ('卷' + v['num']) if v['num'].isdigit() else '附卷', v['name']))
+    for v in V:
+        mark = ' 📦' if v['id'] in split else ''
+        nav_links.append('<a href="%s">%s %s%s</a>' % (
+            vol_href(v['id'], split),
+            ('卷' + v['num']) if v['num'].isdigit() else '附卷', v['name'], mark))
     nav_links.append('<a href="#level-index">⚖️ 按史料层级查</a>')
+    if split:
+        cap_note = '其中 <strong>%d 卷</strong>已达 %d 条、已自动拆为独立子页' % (len(split), threshold)
+    else:
+        cap_note = '全部 %d 卷仍在总页内 · 单卷达 %d 条自动拆页' % (len(V), threshold)
 
+    files = {}
     parts = []
     parts.append('''<!DOCTYPE html>
 <html lang="zh-CN">
@@ -293,7 +367,7 @@ def build():
         </div>
         <h1>📖 全史通术语词典 · 按朝代分卷</h1>
         <p style="color: var(--text-gray); font-style: italic;">规模变大之后，最怕「同一个词在这页是这个意思、那页是那个意思」。这一页把跨页反复出现的概念收成一处：定义、出处、史料层级、去哪看全文。</p>
-        <div style="margin-top:10px;color:var(--text-gray);font-size:0.9em;">当前收录 <strong>%d 条</strong> · 14 个朝代卷 + 1 个跨卷通用卷 + 1 个史料层级交叉视图 · 词条全部来自站内已有内容，由 <code>ops/gen_glossary.py</code> 统一生成</div>
+        <div style="margin-top:10px;color:var(--text-gray);font-size:0.9em;">当前收录 <strong>%d 条</strong> · 14 个朝代卷 + 1 个跨卷通用卷 + 1 个史料层级交叉视图 · %s · 词条全部来自站内已有内容，由 <code>ops/gen_glossary.py</code> 统一生成</div>
     </div>
 
     <div class="section" id="howto">
@@ -309,8 +383,14 @@ def build():
             <p>朝代切开之后，「正史 / 稗史 / 话本」这条层级线索会被打散到各卷——牵羊礼（清末伪书）与昏德公（正史）会并排出现。<br>
             所以：<strong>每条都带层级徽章</strong>，并另设 <a href="#level-index">「按史料层级查」交叉视图</a>，把同一层级的词重新聚在一起。两套视图看同一批词条，不新增第二个入口。</p>
         </div>
+        <div class="definition-box">
+            <h4>📦 容量规则：某一卷涨到 40 条以上怎么办</h4>
+            <p><strong>自动拆成独立子页，而不是让总页无限膨胀。</strong>生成器按卷统计词条数，单卷达到 40 条（含）即生成 <code>atlas/glossary-&lt;卷id&gt;.html</code>；总页该卷保留卷首、原锚点、词条速览与一键入口，从任何地方点过来的旧链接都不会断。<br>
+            子页自带面包屑、卷内目录、层级分布与三处返回；词条里的「参见某卷」、分卷导航、按史料层级查的词条链接，全部按「目标卷是否已拆」自动改写成跨页或页内链接。<br>
+            <strong>读者只需要记住一个入口</strong>：术语词典总索引。卷是否被拆、拆了几卷，由数据量决定，不需要手动决定。</p>
+        </div>
         <div class="highlight-box">
-            <h4>⚡ 最容易被问到的两条（都在 <a href="#vol-song">宋卷</a>）</h4>
+            <h4>⚡ 最容易被问到的两条（都在 <a href="%s">宋卷</a>）</h4>
             <p><strong><a href="../song/jingkang.html#concept-qianyang">牵羊礼</a></strong>（正史无此事，细节出清末伪书）与 <strong><a href="../song/jingkang.html#concept-liujia">六甲法</a></strong>（正史有载，直接导致开封城破）——这两条层级差距最大，建议先读。</p>
         </div>
     </div>
@@ -322,24 +402,36 @@ def build():
         </div>
         <p style="color:var(--text-gray);font-size:0.9em;">卷序与门户「探索朝代」一致；带「参见」的词条可跳到该制度首创或被改造的朝代卷。</p>
     </div>
-''' % (total, ' ｜ '.join(nav_links)))
+''' % (total, cap_note, vol_href('song', split), ' ｜ '.join(nav_links)))
 
-    # 各卷
-    for v in VOLUMES:
-        parts.append('    <div class="section" id="vol-%s">\n' % v['id'])
+    # 各卷：未达阈值内嵌全文；已达阈值只留卷首入口 + 词条速览（原 id 保留，链接不失效）
+    for v in V:
+        vid = v['id']
+        parts.append('    <div class="section" id="vol-%s">\n' % vid)
         parts.append('        <h2>📜 %s · %s <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">%s</span></h2>\n'
                      % (('卷 ' + v['num']) if v['num'].isdigit() else '附卷', v['name'], v['era']))
         parts.append('        <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">%s</p>\n' % v['note'])
-        for ti, (title, rows) in enumerate(v['tables']):
-            parts.append('        <h3>%s</h3>\n' % title)
-            parts.append('        <div class="comparison-table">\n        <table>\n')
-            parts.append('        <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>\n        <tbody>\n')
-            for ri, (term, definition, cite, lv, href, label) in enumerate(rows, 1):
-                tid = 't-%s-%d-%d' % (v['id'], ti + 1, ri)
-                parts.append('        <tr id="%s"><td><strong>%s</strong><br><span style="font-size:0.8em;">%s</span></td>'
-                             '<td>%s</td><td>%s</td><td><a href="%s">%s</a></td></tr>\n'
-                             % (tid, term, level_badge(lv), definition, cite, esc_link(href), label))
-            parts.append('        </tbody></table>\n        </div>\n')
+        if vid in split:
+            cnt = vol_count(v)
+            sub = vol_href(vid, split)
+            vol_label = ('卷 ' + v['num']) if v['num'].isdigit() else '附卷'
+            parts.append('        <div class="highlight-box">\n')
+            parts.append('            <h4>📦 本卷已达 %d 条，已拆为独立子页</h4>\n' % cnt)
+            parts.append('            <p>为避免总页过长，全部词条、卷内目录与层级分布已迁往 '
+                         '<a href="%s"><strong>%s · %s（独立页）</strong></a>。<br>'
+                         '本页保留卷首入口与原锚点，从别处点「%s卷」仍落在这里，再一键进入子页，<strong>链接不失效</strong>。</p>\n'
+                         % (sub, vol_label, v['name'], v['name']))
+            parts.append('        </div>\n')
+            quick = []
+            for ti, (title, rows) in enumerate(v['tables']):
+                for ri, row in enumerate(rows, 1):
+                    tid = 't-%s-%d-%d' % (vid, ti + 1, ri)
+                    quick.append('<a href="%s">%s</a>' % (term_href(vid, tid, split), row[0]))
+            parts.append('        <p style="color:var(--text-gray);font-size:0.9em;line-height:2;">本卷 %d 条速览：%s</p>\n'
+                         % (cnt, ' · '.join(quick)))
+            parts.append('    </div>\n')
+            continue
+        parts.append(render_tables(v, split))
         parts.append('    </div>\n')
 
     # 史料层级交叉视图
@@ -353,10 +445,11 @@ def build():
 ''')
     # 收集各层词条
     by_level = {}
-    for v in VOLUMES:
+    for v in V:
         for ti, (_, rows) in enumerate(v['tables']):
             for ri, row in enumerate(rows, 1):
-                by_level.setdefault(row[3], []).append((row[0], 't-%s-%d-%d' % (v['id'], ti + 1, ri), v['name']))
+                by_level.setdefault(row[3], []).append(
+                    (row[0], 't-%s-%d-%d' % (v['id'], ti + 1, ri), v['name'], v['id']))
     order = ['A', 'B', 'C', 'D', 'S']
     howto = {
         'A': '正史、律典、简牍与制度史可考，可放心引用',
@@ -368,8 +461,9 @@ def build():
     for lv in order:
         items = by_level.get(lv, [])
         links = []
-        for name, tid, vname in items:
-            links.append('<a href="#%s">%s</a><span style="color:var(--text-gray);font-size:0.8em;">(%s)</span>' % (tid, name, vname))
+        for name, tid, vname, vid in items:
+            links.append('<a href="%s">%s</a><span style="color:var(--text-gray);font-size:0.8em;">(%s)</span>'
+                         % (term_href(vid, tid, split), name, vname))
         for name, note, href in LEVEL_EXTRA.get(lv, []):
             links.append('<a href="%s">%s</a><span style="color:var(--text-gray);font-size:0.8em;">（%s）</span>' % (href, name, note))
         parts.append('        <tr><td><strong>%s</strong><br><span style="font-size:0.85em;">%d 项</span></td>'
@@ -392,6 +486,14 @@ def build():
             ③ 跑 <code>python ops/kb_check.py --strict atlas/glossary.html</code> 验完链接、锚点、闭合、占位符再推。</p>
         </div>
         <div class="definition-box">
+            <h4>📦 容量规则（某一卷涨到 40 条以上怎么办）</h4>
+            <p><code>SPLIT_THRESHOLD = 40</code>：某卷词条数达到 40 条，重跑生成器自动产出 <code>atlas/glossary-&lt;卷id&gt;.html</code>，总页该卷变为「入口 + 速览」。<br>
+            ① <strong>不手工拆文件</strong>：子页的面包屑、速查、卷内目录、层级分布、三处返回全由模板生成；<br>
+            ② <strong>不手工改链接</strong>：分卷导航、词条「参见」、层级视图的词条链接，按目标卷是否已拆自动改写；<br>
+            ③ 总页保留 <code>id="vol-xxx"</code>，外部旧链接不失效；<br>
+            ④ 某卷降回 40 条以下时重跑会自动回收子页，不留空壳。</p>
+        </div>
+        <div class="definition-box">
             <h4>📝 归卷判定（遇到跨界词怎么办）</h4>
             <p>制度在哪个朝代<strong>首创或定型</strong>就归哪卷，后续朝代只写「参见」不重复定义；跨整条时间轴的结构词归「跨卷通用」；一个词若同时有古礼与后世伪托两层（如牵羊礼），在出处列把两层都写出来，层级按「靖康细节」这一层取。</p>
         </div>
@@ -411,14 +513,124 @@ def build():
 </body>
 </html>
 ''')
-    return ''.join(parts)
+    files[GLOSSARY_MAIN] = ''.join(parts)
+    for v in V:
+        if v['id'] in split:
+            files['glossary-%s.html' % v['id']] = build_volume_page(v, split, V, threshold)
+    return files
+
+
+def build_volume_page(v, split, V=None, threshold=SPLIT_THRESHOLD):
+    """单卷独立子页：面包屑 / 速查 / 卷内目录 / 全部词条 / 层级分布 / 三处返回。"""
+    vid = v['id']
+    cnt = vol_count(v)
+    vol_label = ('卷 ' + v['num']) if v['num'].isdigit() else '附卷'
+    full = '%s · %s' % (vol_label, v['name'])
+    toc = []
+    for ti, (title, rows) in enumerate(v['tables']):
+        toc.append('<a href="#tbl-%d">%s（%d 条）</a>' % (ti + 1, title, len(rows)))
+    toc.append('<a href="#vol-levels">本卷层级分布</a>')
+    lv_count = {}
+    for _, rows in v['tables']:
+        for row in rows:
+            lv_count[row[3]] = lv_count.get(row[3], 0) + 1
+    lv_rows = ' · '.join('%s %d 条' % (level_badge(lv), lv_count[lv])
+                         for lv in ['A', 'B', 'C', 'D', 'S'] if lv in lv_count)
+    return '''<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes">
+<title>%s · 术语词典分卷 - 全史通 | 飞飞的知识库</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../common.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav">
+    <a href="index.html" class="logo">🧵 全史通 · 导航层</a>
+    <button class="nav-toggle" aria-label="菜单">☰</button>
+    <div>
+        <a href="../quanshitong.html">全史通门户</a>
+        <a href="index.html">线索总览</a>
+        <a href="tax-line.html">赋税两千年</a>
+        <a href="deep-topics.html">深度专题</a>
+        <a href="glossary.html" class="active">术语词典</a>
+        <a href="roadmap.html">扩充路线图</a>
+    </div>
+</nav>
+<div class="container">
+    <div class="header">
+        <div class="breadcrumb">
+            <a href="../index.html">网站首页</a> &gt; <a href="../quanshitong.html">全史通</a> &gt; <a href="index.html">纵贯线索</a> &gt; <a href="glossary.html">术语词典</a> &gt; %s
+        </div>
+        <h1>📜 %s <span style="font-size:0.55em;color:var(--text-gray);font-weight:400;">%s</span></h1>
+        <p style="color: var(--text-gray); font-style: italic;">%s</p>
+        <div style="margin-top:10px;color:var(--text-gray);font-size:0.9em;">本卷 <strong>%d 条</strong> · %d 个小节 · 单卷达 %d 条自动由 <code>ops/gen_glossary.py</code> 拆出，总索引在 <a href="glossary.html">术语词典</a></div>
+    </div>
+
+    <div class="section" id="vol-%s">
+        <h2>🧭 本页速查</h2>
+        <div class="highlight-box">
+            <h4>📦 为什么这一卷单独成页</h4>
+            <p>总索引按朝代分卷，单卷词条达到 %d 条即自动拆成独立子页，避免总页过长。总索引里仍保留本卷入口与原锚点，旧链接不会失效。<br>
+            <a href="glossary.html#vol-%s"><strong>← 回总索引看本卷入口</strong></a> ｜ <a href="glossary.html#level-index">按史料层级查全站词条</a></p>
+        </div>
+        <div class="definition-box">
+            <h4>📑 卷内目录</h4>
+            <p style="line-height:2.1;">%s</p>
+        </div>
+    </div>
+
+    <div class="section" id="vol-tables">
+        <h2>📖 %s · 全部词条</h2>
+%s
+    </div>
+
+    <div class="section" id="vol-levels">
+        <h2>⚖️ 本卷层级分布</h2>
+        <div class="definition-box">
+            <p>按朝代分卷会把「正史 / 稗史 / 话本」打散，所以子页也保留层级口径：%s。<br>
+            全站同层级的词请回 <a href="glossary.html#level-index">总索引 · 按史料层级查</a>。</p>
+        </div>
+    </div>
+
+        <div class="footer-nav">
+            <a href="glossary.html" class="back-btn">← 术语词典总索引</a>
+            <a href="../quanshitong.html" class="back-btn">全史通门户</a>
+            <a href="index.html" class="back-btn">线索总览</a>
+            <a href="../index.html" class="back-btn">知识库首页</a>
+        </div>
+        <div class="copyright">
+            <p>飞飞的知识库 · 全史通 · 术语词典分卷</p>
+            <p>由 ops/gen_glossary.py 自动生成 · 与总索引共用同一套词条数据与样式</p>
+        </div>
+    </div>
+    <script src="../common.js"></script>
+</body>
+</html>
+''' % (full, full, full, v['era'], v['note'], cnt, len(v['tables']), threshold,
+       vid, threshold, vid, ' ｜ '.join(toc), full, render_tables(v, split, in_subpage=True), lv_rows)
 
 
 if __name__ == '__main__':
-    html = build()
-    with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
-        f.write(html)
-    total = sum(len(rows) for v in VOLUMES for _, rows in v['tables'])
-    print('OK  %s' % OUT)
-    print('    卷数 %d（14 朝代 + 1 通用） / 词条 %d 条 / %d B'
-          % (len(VOLUMES), total, len(html.encode('utf-8'))))
+    files = build()
+    atlas = os.path.join(ROOT, 'atlas')
+    for name, html in files.items():
+        path = os.path.join(atlas, name)
+        with open(path, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(html)
+        print('OK  %-34s %6d B' % (name, len(html.encode('utf-8'))))
+    # 回收：曾拆过、现降回阈值以下的孤儿子页（只删本生成器自产且卷 id 合法的文件）
+    keep = set(files) - {GLOSSARY_MAIN}
+    valid_ids = {v['id'] for v in VOLUMES}
+    for fn in sorted(os.listdir(atlas)):
+        m = re.match(r'^glossary-([a-z0-9_-]+)\.html$', fn)
+        if m and m.group(1) in valid_ids and fn not in keep:
+            os.remove(os.path.join(atlas, fn))
+            print('CLEAN 回收孤儿子页 %s' % fn)
+    total = sum(vol_count(v) for v in VOLUMES)
+    sp = split_ids(VOLUMES)
+    print('    卷数 %d（14 朝代 + 1 通用） / 词条 %d 条 / 阈值 %d / 已拆 %d 卷'
+          % (len(VOLUMES), total, SPLIT_THRESHOLD, len(sp)))

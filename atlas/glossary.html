@@ -29,7 +29,7 @@
         </div>
         <h1>📖 全史通术语词典 · 按朝代分卷</h1>
         <p style="color: var(--text-gray); font-style: italic;">规模变大之后，最怕「同一个词在这页是这个意思、那页是那个意思」。这一页把跨页反复出现的概念收成一处：定义、出处、史料层级、去哪看全文。</p>
-        <div style="margin-top:10px;color:var(--text-gray);font-size:0.9em;">当前收录 <strong>72 条</strong> · 14 个朝代卷 + 1 个跨卷通用卷 + 1 个史料层级交叉视图 · 词条全部来自站内已有内容，由 <code>ops/gen_glossary.py</code> 统一生成</div>
+        <div style="margin-top:10px;color:var(--text-gray);font-size:0.9em;">当前收录 <strong>72 条</strong> · 14 个朝代卷 + 1 个跨卷通用卷 + 1 个史料层级交叉视图 · 全部 15 卷仍在总页内 · 单卷达 40 条自动拆页 · 词条全部来自站内已有内容，由 <code>ops/gen_glossary.py</code> 统一生成</div>
     </div>
 
     <div class="section" id="howto">
@@ -44,6 +44,12 @@
             <h4>⚠️ 按朝代分卷有一个代价，这里补回来</h4>
             <p>朝代切开之后，「正史 / 稗史 / 话本」这条层级线索会被打散到各卷——牵羊礼（清末伪书）与昏德公（正史）会并排出现。<br>
             所以：<strong>每条都带层级徽章</strong>，并另设 <a href="#level-index">「按史料层级查」交叉视图</a>，把同一层级的词重新聚在一起。两套视图看同一批词条，不新增第二个入口。</p>
+        </div>
+        <div class="definition-box">
+            <h4>📦 容量规则：某一卷涨到 40 条以上怎么办</h4>
+            <p><strong>自动拆成独立子页，而不是让总页无限膨胀。</strong>生成器按卷统计词条数，单卷达到 40 条（含）即生成 <code>atlas/glossary-&lt;卷id&gt;.html</code>；总页该卷保留卷首、原锚点、词条速览与一键入口，从任何地方点过来的旧链接都不会断。<br>
+            子页自带面包屑、卷内目录、层级分布与三处返回；词条里的「参见某卷」、分卷导航、按史料层级查的词条链接，全部按「目标卷是否已拆」自动改写成跨页或页内链接。<br>
+            <strong>读者只需要记住一个入口</strong>：术语词典总索引。卷是否被拆、拆了几卷，由数据量决定，不需要手动决定。</p>
         </div>
         <div class="highlight-box">
             <h4>⚡ 最容易被问到的两条（都在 <a href="#vol-song">宋卷</a>）</h4>
@@ -61,7 +67,7 @@
     <div class="section" id="vol-xianqin">
         <h2>📜 卷 01 · 先秦 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">夏商周 · 春秋战国</span></h2>
         <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">全史通的时间轴起点。多数学说来自后世追记，凡有争议一律标层级。</p>
-        <h3>制度与法制</h3>
+        <h3 id="tbl-1">制度与法制</h3>
         <div class="comparison-table">
         <table>
         <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
@@ -76,7 +82,7 @@
     <div class="section" id="vol-qin">
         <h2>📜 卷 02 · 秦 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">前 221 — 前 207</span></h2>
         <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">第一个中央集权郡县制王朝，制度密度高、存续极短。</p>
-        <h3>制度与法制</h3>
+        <h3 id="tbl-1">制度与法制</h3>
         <div class="comparison-table">
         <table>
         <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
@@ -91,7 +97,7 @@
     <div class="section" id="vol-han">
         <h2>📜 卷 03 · 汉 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">前 202 — 220</span></h2>
         <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">承秦制而反之：田租轻、人头税重，法律由苛入宽。</p>
-        <h3>制度与法制</h3>
+        <h3 id="tbl-1">制度与法制</h3>
         <div class="comparison-table">
         <table>
         <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
@@ -107,7 +113,7 @@
     <div class="section" id="vol-sanguo">
         <h2>📜 卷 04 · 三国 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">220 — 280</span></h2>
         <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">乱世里的制度实验：军粮、兵源、选官都被重新设计。</p>
-        <h3>制度与法制</h3>
+        <h3 id="tbl-1">制度与法制</h3>
         <div class="comparison-table">
         <table>
         <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
@@ -122,7 +128,7 @@
     <div class="section" id="vol-jin">
         <h2>📜 卷 05 · 晋 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">265 — 420</span></h2>
         <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">门阀与皇权共治，法律儒家化加深，田制试图给占田设上限。</p>
-        <h3>制度与法制</h3>
+        <h3 id="tbl-1">制度与法制</h3>
         <div class="comparison-table">
         <table>
         <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
@@ -137,7 +143,7 @@
     <div class="section" id="vol-nanbeichao">
         <h2>📜 卷 06 · 南北朝 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">420 — 589</span></h2>
         <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">北朝制度输出最强的一段：均田、府兵、律典都从这里长出来。</p>
-        <h3>制度与法制</h3>
+        <h3 id="tbl-1">制度与法制</h3>
         <div class="comparison-table">
         <table>
         <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
@@ -152,7 +158,7 @@
     <div class="section" id="vol-sui">
         <h2>📜 卷 07 · 隋 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">581 — 618</span></h2>
         <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">整合魏晋南北朝三百年制度实验，定型为三省六部与《开皇律》。</p>
-        <h3>制度与法制</h3>
+        <h3 id="tbl-1">制度与法制</h3>
         <div class="comparison-table">
         <table>
         <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
@@ -167,7 +173,7 @@
     <div class="section" id="vol-tang">
         <h2>📜 卷 08 · 唐 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">618 — 907</span></h2>
         <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">租庸调与两税法的分水岭，也是中华法系成典的朝代。</p>
-        <h3>制度与法制</h3>
+        <h3 id="tbl-1">制度与法制</h3>
         <div class="comparison-table">
         <table>
         <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
@@ -183,7 +189,7 @@
     <div class="section" id="vol-wudai">
         <h2>📜 卷 09 · 五代 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">907 — 960</span></h2>
         <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">武人当政，制度名义承唐、实权在禁军。</p>
-        <h3>制度与法制</h3>
+        <h3 id="tbl-1">制度与法制</h3>
         <div class="comparison-table">
         <table>
         <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
@@ -197,7 +203,7 @@
     <div class="section" id="vol-song">
         <h2>📜 卷 10 · 宋 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">960 — 1279</span></h2>
         <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">本卷最厚：制度术语 + 靖康专题概念专章。读者最常问的两条都在下面第二个表。</p>
-        <h3>制度与法制</h3>
+        <h3 id="tbl-1">制度与法制</h3>
         <div class="comparison-table">
         <table>
         <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
@@ -208,7 +214,7 @@
         <tr id="t-song-1-4"><td><strong>《宋刑统》与凌迟入律</strong><br><span style="font-size:0.8em;">🟢 A 正史</span></td><td>宋承《大周刑统》并首次刊版印行，凌迟在此期入律；站内页有五刑与从刑结构。</td><td>《宋史·刑法志》</td><td><a href="../song/law.html">宋 · 法律</a></td></tr>
         </tbody></table>
         </div>
-        <h3>靖康专题概念专章（第 01 期）</h3>
+        <h3 id="tbl-2">靖康专题概念专章（第 01 期）</h3>
         <div class="comparison-table">
         <table>
         <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
@@ -227,7 +233,7 @@
     <div class="section" id="vol-yuan">
         <h2>📜 卷 11 · 元 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">1271 — 1368</span></h2>
         <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">草原传统与中原制度并行，南北异制、蒙汉异法。</p>
-        <h3>制度与法制</h3>
+        <h3 id="tbl-1">制度与法制</h3>
         <div class="comparison-table">
         <table>
         <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
@@ -242,7 +248,7 @@
     <div class="section" id="vol-ming">
         <h2>📜 卷 12 · 明 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">1368 — 1644</span></h2>
         <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">册籍治国：鱼鳞图册管地、黄册管人，赋役最终折银合并。</p>
-        <h3>制度与法制</h3>
+        <h3 id="tbl-1">制度与法制</h3>
         <div class="comparison-table">
         <table>
         <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
@@ -258,7 +264,7 @@
     <div class="section" id="vol-qing">
         <h2>📜 卷 13 · 清 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">1644 — 1912</span></h2>
         <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">人头税在此终结，皇权直属机构也在此走到顶点。</p>
-        <h3>制度与法制</h3>
+        <h3 id="tbl-1">制度与法制</h3>
         <div class="comparison-table">
         <table>
         <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
@@ -273,7 +279,7 @@
     <div class="section" id="vol-minguo">
         <h2>📜 卷 14 · 民国 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">1912 — 1949</span></h2>
         <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">从帝制到共和：税权、军制、宪法性文件全部重造。</p>
-        <h3>制度与法制</h3>
+        <h3 id="tbl-1">制度与法制</h3>
         <div class="comparison-table">
         <table>
         <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
@@ -289,7 +295,7 @@
     <div class="section" id="vol-common">
         <h2>📜 附卷 · 跨卷通用 <span style="font-size:0.6em;color:var(--text-gray);font-weight:400;">不属于任何一朝</span></h2>
         <p style="color:var(--text-gray);font-size:0.92em;margin-bottom:14px;">全站结构术语：描述「知识库怎么组织」，不是史料，因此单列一卷，不硬塞进朝代。</p>
-        <h3>全站结构</h3>
+        <h3 id="tbl-1">全站结构</h3>
         <div class="comparison-table">
         <table>
         <thead><tr><th>词条</th><th>一句话定义</th><th>出处 / 层级</th><th>展开</th></tr></thead>
@@ -329,6 +335,14 @@
             <p>① 在 <code>ops/gen_glossary.py</code> 的 <code>VOLUMES</code> 里，找到对应朝代卷，按「词条 / 定义 / 出处 / 层级 / 回链」追加一行，<strong>不新造页面样式</strong>；<br>
             ② 重跑 <code>python ops/gen_glossary.py</code>，页面、词条总数、分卷导航、层级交叉视图会一起重新生成（避免手写数字对不上）；<br>
             ③ 跑 <code>python ops/kb_check.py --strict atlas/glossary.html</code> 验完链接、锚点、闭合、占位符再推。</p>
+        </div>
+        <div class="definition-box">
+            <h4>📦 容量规则（某一卷涨到 40 条以上怎么办）</h4>
+            <p><code>SPLIT_THRESHOLD = 40</code>：某卷词条数达到 40 条，重跑生成器自动产出 <code>atlas/glossary-&lt;卷id&gt;.html</code>，总页该卷变为「入口 + 速览」。<br>
+            ① <strong>不手工拆文件</strong>：子页的面包屑、速查、卷内目录、层级分布、三处返回全由模板生成；<br>
+            ② <strong>不手工改链接</strong>：分卷导航、词条「参见」、层级视图的词条链接，按目标卷是否已拆自动改写；<br>
+            ③ 总页保留 <code>id="vol-xxx"</code>，外部旧链接不失效；<br>
+            ④ 某卷降回 40 条以下时重跑会自动回收子页，不留空壳。</p>
         </div>
         <div class="definition-box">
             <h4>📝 归卷判定（遇到跨界词怎么办）</h4>
