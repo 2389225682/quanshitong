@@ -12,7 +12,7 @@ const KB_MODULES = [
         id: 'quanshitong',
         name: '全史通',
         subtitle: '从零开始，读懂中国千年',
-        description: '13个朝代 × 8大维度，用大白话讲述历史制度的来龙去脉，第一人称穿越体验古人的生活。',
+        description: '13个朝代 × 11 主题维度，用大白话讲述历史制度的来龙去脉，第一人称穿越体验古人的生活，并设「重大事件深度专题」把一件大事讲透。',
         icon: '🏛️',
         cover: 'assets/images/covers/quanshitong.svg',
         path: 'quanshitong.html',
@@ -21,9 +21,9 @@ const KB_MODULES = [
         category: 'history',
         stats: [
             { value: '2200+', label: '年跨度' },
-            { value: '168', label: '主题页' }
+            { value: '157', label: '页面（含专题）' }
         ],
-        tags: ['13朝代', '穿越体验', '制度解读'],
+        tags: ['13朝代', '穿越体验', '制度解读', '深度专题'],
         status: 'active'
     },
 
