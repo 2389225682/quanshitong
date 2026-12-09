@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes">
+<title>全史通扩充路线图 · 从 157 页到 100 倍 - 飞飞的知识库</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../common.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav">
+    <a href="index.html" class="logo">🧵 纵贯线索</a>
+    <button class="nav-toggle" aria-label="菜单">☰</button>
+    <div>
+        <a href="index.html">线索总览</a>
+        <a href="tax-line.html">赋税两千年</a>
+        <a href="roadmap.html" class="active">扩充路线图</a>
+        <a href="../quanshitong.html">全史通门户</a>
+        <a href="../index.html">知识库首页</a>
+    </div>
+</nav>
+<div class="container">
+    <div class="header">
+        <div class="breadcrumb">
+            <a href="../index.html">网站首页</a> &gt; <a href="../quanshitong.html">全史通</a> &gt; <a href="index.html">纵贯线索</a> &gt; 扩充路线图
+        </div>
+        <h1>📐 全史通扩充路线图：100 倍怎么长出来</h1>
+        <p style="color: var(--text-gray); font-style: italic;">一份不吹牛的算术表 ｜ 2026-12-09 第 1 批交付</p>
+    </div>
+
+    <div class="section">
+        <h2>⚠️ 先把话说透：100 倍是多大</h2>
+        <div class="comparison-table">
+        <table>
+        <thead><tr><th>指标</th><th>现状（2026-12-09 实测）</th><th>100 倍目标</th><th>直观参照</th></tr></thead>
+        <tbody>
+        <tr><td>HTML 页面</td><td>157 页（13 时期 × 12 主题 + 1 专题）</td><td>约 15,700 页</td><td>—</td></tr>
+        <tr><td>中文正文</td><td>833,769 字</td><td>约 8,338 万字</td><td>≈ 2.1 套《二十四史》；约《四库全书》10%</td></tr>
+        <tr><td>纯 HTML 体积</td><td>4.84 MB</td><td>约 0.47 GB</td><td>—</td></tr>
+        <tr><td>按 5,000 字/页、20 页/天</td><td>—</td><td>需新增 15,543 页</td><td><strong>777 天 ≈ 2.1 年不间断</strong></td></tr>
+        </tbody></table>
+        </div>
+        <div class="warning-box">
+            <h4>⚠️ 所以这一轮不是「完成 100 倍」，而是「让 100 倍变得可执行」</h4>
+            <p>一次交付写不出 8,338 万字，硬凑就是注水。更诚实的做法分两步：
+            ① 先建立<strong>能持续量产的结构</strong>（三层架构 + 数据驱动生成器 + 质量闸门）；
+            ② 再按批次推进，每批都可独立验收、可上线、可读。
+            本页把这两步都摊开，你可以自己判断节奏与优先级。</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🧱 关键判断：不是把 157 页注水 100 倍</h2>
+        <p>如果目标只是数字，最简单的做法是给每页复制 99 遍段落——那会得到一堆没人读的垃圾，
+        而且违背全史通「全、准、趣、易、美」的原则。真正能撑起 100 倍的是<strong>四个维度同时展开</strong>：</p>
+        <div class="comparison-table">
+        <table>
+        <thead><tr><th>维度</th><th>现状</th><th>扩展方向</th><th>增量估计</th></tr></thead>
+        <tbody>
+        <tr><td><strong>广度 · 时期</strong></td><td>13 时期（秦→民国）</td><td>补先秦（已做）、辽、西夏、金、十六国、南明、北洋细分等 → 约 24 时期</td><td>+11 时期 × 12 页 ≈ 132 页</td></tr>
+        <tr><td><strong>广度 · 主题</strong></td><td>11 主题 + index</td><td>补「思想与学术」「科技与工艺」「妇女与家庭」「城市与建筑」「灾害与赈济」等 → 约 20 主题</td><td>24 × 8 ≈ 192 页</td></tr>
+        <tr><td><strong>深度 · 事件专题</strong></td><td>1 期（靖康）</td><td>按朝代与事件类型铺开 → 100+ 期，每期 8,000 字</td><td>≈ 100 页 / 80 万字</td></tr>
+        <tr><td><strong>深度 · 人物与史料</strong></td><td>散落在各朝 figures 页</td><td>独立「人物列传」+「史料原文库」（原文 / 白话 / 分层辨析）</td><td>≈ 1,500 页 / 750 万字</td></tr>
+        <tr><td><strong>连贯 · 纵贯线索</strong></td><td>0 条</td><td>12 条线索 → 扩展到 30+ 条，每条 10,000 字、回链全时期</td><td>≈ 30 页 / 30 万字</td></tr>
+        <tr><td><strong>颗粒度 · 子页拆分</strong></td><td>一页讲一个主题</td><td>每个主题页拆成「制度沿革 / 具体案例 / 数据表格 / 史料辨析 / 生活切片」子页</td><td>157 → ≈ 3,000 页</td></tr>
+        <tr><td><strong>索引 · 交叉网络</strong></td><td>页与页几乎无互链</td><td>时期 / 主题 / 事件 / 线索四条索引 + 全库时间轴 + 人物关系网</td><td>≈ 200 页索引</td></tr>
+        </tbody></table>
+        </div>
+        <div class="impact-box">
+            <h4>✅ 为什么这样能到 100 倍</h4>
+            <p>单看任何一列都不够，但它们是<strong>相乘</strong>的：24 时期 × 20 主题 = 480 个矩阵页，
+            每页再拆 5 个子页 ≈ 2,400 页；加上 1,500 页人物与史料原文、100 期专题、30 条线索、200 页索引，
+            总量进入<strong>万页量级</strong>，每页 5,000 字即 5,000 万字以上。
+            关键在于<strong>每一页都有独立内容职责</strong>，不是同一段话的复述。</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>📦 第 1 批（本轮已交付）</h2>
+        <div class="comparison-table">
+        <table>
+        <thead><tr><th>维度</th><th>交付物</th><th>规模</th></tr></thead>
+        <tbody>
+        <tr><td>广度</td><td>新增第 14 个时期「<a href="../xianqin/index.html">先秦</a>」完整 12 页，补秦以前两千年空白</td><td>12 页 / 约 14,300 字</td></tr>
+        <tr><td>深度</td><td>重大事件深度专题第 02 期「<a href="deep-topics.html">安史之乱</a>」，沿用史料四层法</td><td>1 页 / 约 8,000 字</td></tr>
+        <tr><td>连贯</td><td>新建纵贯线索层：<a href="index.html">总览</a> + <a href="tax-line.html">赋税两千年 01</a></td><td>2 页 / 约 6,000 字</td></tr>
+        <tr><td>生产线</td><td><code>ops/gen_period.py</code> 数据驱动生成器：新增一个时期 = 填一份数据，不再手写 12 页</td><td>1 支脚本</td></tr>
+        <tr><td>路线图</td><td>本页</td><td>1 页</td></tr>
+        <tr><td>元数据</td><td>门户统计、注册表、导航、过期文案校准（14 时期 / 11 主题维度）</td><td>4 处</td></tr>
+        </tbody></table>
+        </div>
+        <p>本轮全史通净增 <strong>16 页 / 约 3 万字</strong>，相对 83.4 万字基线约 <strong>+3.6%</strong>。
+        数字不大，但它同时验证了<strong>四个维度的样板都跑得通</strong>——这是后面每一批能加速的前提。</p>
+    </div>
+
+    <div class="section">
+        <h2>🗓️ 后续批次（建议节奏，可调整）</h2>
+        <div class="comparison-table">
+        <table>
+        <thead><tr><th>批次</th><th>主攻</th><th>产出目标</th><th>预计字数</th></tr></thead>
+        <tbody>
+        <tr><td>第 2 批</td><td>广度：补并立政权</td><td>辽、西夏、金 3 个时期 × 12 页；宋辽夏金关系对照页</td><td>≈ 18 万字</td></tr>
+        <tr><td>第 3 批</td><td>连贯：线索 02—06</td><td>地方行政、兵制、成文法、货币、选官 5 条纵贯长文</td><td>≈ 5 万字</td></tr>
+        <tr><td>第 4 批</td><td>深度：事件专题 03—12</td><td>安史之后按朝代铺 10 期（永嘉之乱、淝水之战、土木堡、甲申、崖山等）</td><td>≈ 8 万字</td></tr>
+        <tr><td>第 5 批</td><td>颗粒度：主题页拆分</td><td>先拆「税收 / 法律 / 物价」三个主题，每朝 5 子页 → 14 × 3 × 5</td><td>≈ 100 万字</td></tr>
+        <tr><td>第 6 批起</td><td>史料原文库 + 人物列传</td><td>按朝代分批，原文 / 白话 / 分层辨析三栏</td><td>每批 ≈ 50 万字</td></tr>
+        </tbody></table>
+        </div>
+        <div class="example-box">
+            <h4>💡 加速杠杆</h4>
+            <p>三件事能让后面的批次明显变快：
+            ① <strong>生成器</strong>已就位，新时期的 12 页骨架由脚本产出，人工只负责写有史实含量的正文数据；
+            ② <strong>史料四层标注</strong>已固化为每页组件，写新页时不用重新设计结构；
+            ③ <strong>纵贯线索</strong>复用已有 157 页作为「站点」，写一条线只需补因果链，不必重写各朝内容。</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🚧 质量闸门（不因追求倍数而放松）</h2>
+        <ul>
+            <li><strong>史实审核硬约束</strong>：唐以前两餐、宋以后才有三餐与炒菜普及；美洲作物（玉米、辣椒、番薯）不出现在明以前；棉花布宋元后才普及；桌椅合餐唐宋以后。每条都在生成模板里写成检查项。</li>
+            <li><strong>史料分层</strong>：先秦「井田」、靖康稗史、安史户口数字这类争议问题，必须标 A/B/C/D 层级，不把追记当实录、不把编户数当人口数。</li>
+            <li><strong>格式准则</strong>：法律页原文 + 白话 + 翻译；物价页给具体数字（无数据时如实说明，不编价目表）；穿越体验第一人称且做时代错位排查；百姓生活页给详细日程。</li>
+            <li><strong>每批独立验收</strong>：写完用与生成方式不同的路径复算（重新遍历仓库、链接可达性、锚点命中、标签闭合、线上 HTTP 回读 + 逐字节比对），不靠"自己看一遍"。</li>
+            <li><strong>增量上线</strong>：只推改动目录；目录名不以 <code>_</code> 开头（Jekyll 会忽略）；以 <code>git show HEAD:path</code> 为比对基准，绕开 CRLF 差异。</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>🎯 需要你定的两件事</h2>
+        <div class="definition-box">
+            <h4>① 广度按什么顺序补</h4>
+            <p>可选：<strong>按朝代时序</strong>（先秦 → 十六国 → 辽夏金 → 南明，时间轴最整齐），
+            或<strong>按主题成组</strong>（先把「亡国与并立」相关的靖康、辽、金、崖山做成一组，深度优先）。
+            两种顺序会让知识库长成很不一样的东西。</p>
+        </div>
+        <div class="definition-box">
+            <h4>② 要不要恢复自动化</h4>
+            <p>重装后每周一 08:30 的自动周报任务已丢失。若把「每批扩充」也做成定时任务，
+            就能按批次无人值守地产出与上线；但历史内容需要史实审核，全自动风险高于财经报告，
+            更稳妥的是<strong>半自动</strong>：脚本批量产出骨架 + 人工审核正文 + 自动验收上线。</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🔗 返回</h2>
+        <p><a href="index.html">← 纵贯线索层总览</a>　·　<a href="tax-line.html">← 赋税两千年</a>　·　
+        <a href="../quanshitong.html">← 全史通门户</a>　·　<a href="../index.html">← 知识库首页</a></p>
+    </div>
+
+    <footer style="text-align:center;padding:30px 0;color:var(--text-gray);font-size:0.85em;">
+        飞飞的知识库 · 全史通扩充路线图　｜　2026-12-09
+    </footer>
+</div>
+<script src="../common.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+/* ============================================
+   SONG 朝主题色 — 配色：宋紫青金
+   配合 common.css v2.0 使用（仅覆盖颜色变量）
+   ============================================ */
+
+:root {
+    --primary: #d4af37;
+    --primary-light: #e6c048;
+    --primary-dark: #b8960b;
+    --primary-rgb: 212, 175, 55;
+    --primary-muted: rgba(212, 175, 55, 0.5);
+    --primary-bg: rgba(212, 175, 55, 0.06);
+    --primary-bg-hover: rgba(212, 175, 55, 0.1);
+    --primary-border: rgba(212, 175, 55, 0.15);
+    --primary-border-hover: rgba(212, 175, 55, 0.3);
+
+    --secondary: #667eea;
+    --secondary-light: #764ba2;
+    --secondary-rgb: 102, 126, 234;
+
+    --gradient-hero: linear-gradient(160deg, #0c0c0f 0%, #10101a 40%, #1a0a18 100%);
+    --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-light));
+    --gradient-secondary: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+}
