@@ -30,12 +30,15 @@
 - `python ops/gen_index_boost.py` — 时期门户速查生成器（幂等，默认只处理 <25KB 页）
 - `python ops/fix_breadcrumb.py --limit N` — 批量补面包屑（幂等，只改结构安全的 14 时期目录页）
 - `python ops/gen_period.py` — 时期 12 页骨架生成器
+- `python ops/ui_scope.py` / `python ops/ui_scope.py --all` — 统一交互层作用域切换（pilot / all，幂等）
+- `node ops/test_ui_logic.js` — 交互层纯逻辑单测；`node --check common.js kb-config.js kb-ui.js` — JS 语法检查
+- `python ops/ui_matrix_probe.py` — 批量无头浏览器模拟探针（用于铺开前结构特殊页验证）
 
 ## 待办（不要夜里硬做）
 
 - `xianqin/` 11 个主题页仍最薄（6–11KB），补它们需要先秦史料核验，**不能夜里赶工编内容**
 - 深度专题第 02 期「安史之乱」仍是草稿，未上线；`atlas/` 三处悬空链接已指向 `deep-topics.html`
-- 剩余 79 个历史风格项，多数是标签不闭合，需要人工判断，不能自动平衡
+- 剩余 72 个历史风格项（01:30 接力1 由 79 降到 72），多数是标签不闭合，需要人工判断，不能自动平衡
 - 可考虑新增「全站 169 页索引页」（程序化提取，零编造）
 - 财经日报自 2026-05-24 停更、周报 W40~W50 缺失（需要新数据，不在全史通范围）
 - 每周一 08:30 自动化周报任务重装后丢失，待重建
@@ -49,3 +52,15 @@
 - 2026-12-10 01:30 夜间接力1（补面包屑）：`fix_breadcrumb.py --limit 10` 可安全补的候选仅 7 页，全部补完（未为凑数制造改动）——`qin/index.html`、`yuan/diary.html`、`qing/` 下 `events/foreign/life/military/price.html`；每页 +1 行、+195~241 B，正文零改动。`kb_check.py --strict` 本轮 FAIL 0 / 退出码 0，历史风格项 79→72。独立复算用 HTMLParser（不复用工具正则）：7 页 div 全平衡（open=close、深度 0、无提前闭合），210 条 href 实查 204 / 坏链 0 / 跨页 `#` 锚点失配 0，面包屑各 1 条且含完整 `</div>`、层级文本正确，且「新文件减面包屑 == `git show HEAD:path`」逐字节相等，A/B/C/D 全 PASS。commit `cff8ff6`（7 files changed, 7 insertions）已 push。等 55s 后线上回读 **7/7 PASS**：HTTP 200 + 新版独有标记 `class="breadcrumb"` 出现 + 与 `git show HEAD:path` 逐字节 IDENTICAL（27211/35343/28068/30889/34475/34428/38411 B），首次尝试即命中新构建。遗留：① 其余缺 breadcrumb 的页均因 div 不平衡 / container 不唯一被工具按设计跳过，需人工判断（风格项 72）；② 本条记录在 push 后追加，未随 `cff8ff6` 推送，线上交接本仍为旧版、本地工作区留 1 处未提交改动，留待 04:00 轮或人工提交；③ `xianqin/` 11 个薄页、安史之乱草稿、`atlas` 三处悬空链接按硬约束未触碰；④ 独立验证脚本置于仓库外 automation 工作区，未入库。**本轮无失败步骤。**
 - 2026-12-10 04:00 夜间接力2（全站巡检 + 幂等复跑，重点「确认没有回退」）：**结论先行：无回退、无新增 FAIL、无意外漂移，全项 PASS；本轮不制造任何 commit。** ① `kb_check.py`（默认模式）本轮 FAIL 0 / 历史硬错误 0 / 历史风格项 72 个文件，退出码 0；对照主会话基线（0/0/79）与第 1 轮（0/0/72），风格项停在 72 未反弹、硬错误仍 0、FAIL 仍 0 → 无回退（若回退应见风格项回到 79 或硬错误 >0）。全库 224 HTML / 6.58 MB，元数据一致性 PASS（14 时期 / 169 页）。② 幂等复跑：`gen_glossary.py` → `OK glossary.html 55637 B / 15 卷 / 72 条 / 已拆 0 卷`，`gen_index_boost.py` → 「处理 0 个时期门户（目标 25600 B）」，均退出码 0、无写文件动作；`git status --short` 仅 ` M ops/NIGHT-SHIFT.md` 一处，无意外漂移。③ 线上三代表页 HTTP 200 且与 `git show HEAD:path` 逐字节 IDENTICAL：`atlas/glossary.html` 55637 B、`qing/index.html` 26489 B、`guns.html` 33563 B；比对基准一律用 git show（不用本地文件字节数，规避 `core.autocrlf=true`）。④ 独立交叉验证（刻意换机制：Python `urllib` 取线上 + `git cat-file -p` 取 blob + `hashlib` 算 sha256 + zip 定位首个字节差异，不复用主流程的 curl/cmp/sha256sum/git show）4/4 PASS，三页各自 A/B/C 批次引入的新版独有标记均命中（「单卷达 40 条自动拆页」/ `PERIOD-BOOST:START` / `href="#_2"`）；额外「构建新鲜度探针」`qin/index.html`（`cff8ff6` 才引入 `class="breadcrumb"`）逐字节一致、27211 B，与第 1 轮线上记录吻合 → 线上确为 `cff8ff6` 之后的新构建，排除「只看 200 读到旧构建」。⑤ 关于那 1 处 ` M ops/NIGHT-SHIFT.md`：已查明是第 1 轮自行预告的遗留（01:30 记录在 push 后追加、未随 `cff8ff6` 推送），**非意外漂移**；按硬约束未提交、未 push，本轮记录同样仅追加在本地，线上交接本仍为旧版，留待 06:40 晨间轮或人工一并提交。⑥ 硬约束遵守：未写任何新史实、未新建正文页、未改 finance/guns/xixi 内容、未刷无意义 commit；`xianqin/` 11 薄页、安史之乱草稿、atlas 三处悬空链接、剩余 72 项风格项按待办未触碰。⑦ 如实说明：第 1 轮记录为「本轮无失败步骤」，无需掩盖或补记失败；本轮同样无失败步骤。遗留：本地交接本含第 1+2 轮记录待提交（线上落后），验证脚本置于仓库外 automation 工作区未入库。
 - 2026-12-10 06:40 夜间接力3（晨间报告）：**结论先行：今夜 5 个 commit 全部上线验收通过，无回退、无失败步骤；本轮只提交晨报 1 个文件。** ① 读本交接本全部轮次记录 + 00:06 晨报初稿，重写为 `ops/MORNING-REPORT-2026-12-10.md` 定稿（含一句话结论 / 5 批次明细 / 线上最终状态 / 8 项遗留 / 新增·维持·砍掉建议）。② `git log --oneline -12` + 逐 commit `git show --stat --oneline` 统计今夜 5 个 commit（`465c702`/`7c1fb5f`/`7fc4856`/`a23988f`/`cff8ff6`），并查时间线把 21:01–23:12 的 `4218677`/`1303b7e`/`4bdd3c4`/`6c675a4` 划为今夜前搭建期、不计入夜间批次。③ `kb_check.py` 本轮 FAIL 0 / 历史硬错误 0 / 历史风格项 72 / 退出码 0，与 04:00 基线一致 → 无回退。④ 线上主验收（`curl` + `git show HEAD:path` + `cmp`）4/4 IDENTICAL：`atlas/glossary.html` 55637 B、`qing/index.html` 26489 B、`guns.html` 33563 B，另加 `qin/index.html` 27211 B 作构建新鲜度探针（其 `class="breadcrumb"` 为 `cff8ff6` 才引入，命中且逐字节一致 → 排除旧构建）；新版独有标记全命中。⑤ 独立交叉验证（Python `urllib` + `git cat-file -p` + `hashlib` + 首字节差异定位，不复用 curl/cmp/sha256sum/git show）4/4 `IDENTICAL=True` / `firstdiff=None`，双机制结论一致。⑥ 复核全部遗留待办属实：`xianqin` 11 薄页实测 6295–9043 B、安史之乱仍为草稿、财经 daily 最新 05-24 / weekly 最新 W39、atlas 旧基线数字 157 页 / 83.4 万字 / 13 时期仍在；新发现 `atlas/tax-line.html:188` 链接文案与落点不符；修正初稿「风格项 91 → 79」笔误为 90 → 79 → 72。⑦ 如实说明：页面层面无异常；唯一非页面异常仍是线上交接本落后（本文件含第 1/2/3 轮记录未提交）——按第 5 步指定的 `git add` 范围只提交晨报，未擅自扩大提交、未提交本文件，留待人工或下轮一并推送。⑧ 硬约束遵守：未编造史实、未新建正文页、未改 finance/guns/xixi 内容、未刷无意义 commit、未新建自动化；无失败步骤需掩盖。
+
+## 白班追加：UI 交互优化（2026-12-10 起床后）
+
+- 用户指出：旧架构 / UI 交互未必最优，尤其在「极大扩充全史通」目标下要扩充、调整、优化。经确认，本轮优先「UI 交互优化」，节奏「先样板后铺开」；全站检索 / 索引 / 共享骨架等地基放下一轮。
+- 诊断：224 HTML / 6.58 MB / 约 112.8 万字；176 页含 `<nav>` 但 108 种导航版本；172 页面包屑硬编码；1846 个 `h2` 仅 379 个带 id；`common.css` 无 `position:fixed` 底部工具栏；两套交互体系 `common.js` / `kb-article.js` 并存，增强层必须避开阅读型页。
+- 架构决策：**不重写 175 页 HTML**，在已被真实引用的 `common.js` 末尾加渐进增强引导器，运行时加载 `kb-config.js` / `kb-ui.js` / `kb-ui.css`。这样改一次全局交互只动共享入口，扩到 1.5 万页仍可维护；JS 或 CSS 挂掉时正文照常可读。
+- U1 样板 `cd54735`：`KB_UI_SCOPE='pilot'`，新增长页自动目录、同主题跨时期 / 同时期跨主题前后页、移动端底部单手工具栏、统一返回路径与面包屑补全；Node 语法 3/3、纯逻辑单测 47/47、真实浏览器 6/6、线上 7/7 逐字节一致。顺手把本文件（含夜间 1/2/3 轮记录）补推上线，修复 06:40 晨报记录的「线上交接本落后」异常。
+- U2 铺开 `e18392d`：只把作用域从 `pilot` 切成 `all`，精确口径下 175 页资源路径全可达、HTML 仍零改动；本地批量模拟 29/29、线上文件 7/7 逐字节一致、线上真实浏览器 8/8 页挂载 / 零污染正确。
+- 修正的观感问题：目录点条目不收起、门户页自指链接、时期页导航块 1094px 全宽失控、门户无 `.container` 时导航块落到版权后；排除的测量假象：无头 Edge `--window-size=393,852` 实际 CSS 视口 492×710、finance 页 dump 长度低于 8000 被误判。
+- 收尾：本地 8899 静态服务已关闭、端口释放、临时 `_kbui_*.html` 探针页清理；工作区干净；最终体检 FAIL 0 / 历史硬错误 0 / 历史风格项 72。
+- 下一轮地基待办（本轮按排序未做）：`site-config.js` 全站口径单一真源、`search.html` 全站检索、`atlas/full-index.html` 全站索引、`ops/layout.py` 构建期共享骨架；`xianqin/` 11 薄页、安史之乱草稿、72 项历史风格项与 atlas 旧基线数字仍按原遗留待办处理。
+- 本段为白班记录，不冒充夜间接力轮次；本次文档留痕只改 Markdown，不触碰站点代码，提交 hash 以最终 `git log -1` 为准。
