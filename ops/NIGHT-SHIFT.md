@@ -64,3 +64,13 @@
 - 收尾：本地 8899 静态服务已关闭、端口释放、临时 `_kbui_*.html` 探针页清理；工作区干净；最终体检 FAIL 0 / 历史硬错误 0 / 历史风格项 72。
 - 下一轮地基待办（本轮按排序未做）：`site-config.js` 全站口径单一真源、`search.html` 全站检索、`atlas/full-index.html` 全站索引、`ops/layout.py` 构建期共享骨架；`xianqin/` 11 薄页、安史之乱草稿、72 项历史风格项与 atlas 旧基线数字仍按原遗留待办处理。
 - 本段为白班记录，不冒充夜间接力轮次；本次文档留痕只改 Markdown，不触碰站点代码，提交 hash 以最终 `git log -1` 为准。
+
+## 白班追加 2：朝代导航小屏可滚动修复（U4 `5685b23`）
+
+- 用户报「右上角朝代导航不能上下滑动，屏幕也没办法显示出所有朝代」。**结论先行**：只改共享层 3 个文件，41 个 HTML 零逐页改写；线上 4/4 逐字节一致、线上真实浏览器 4/4 页运行时补全与交互层挂载生效。
+- 诊断（量化）：393×852 下 `.dynasty-dropdown` 高 678px、`bottom=948`、最后「民国」`bottom=939 > 852`、`overflow-y:visible`；`common.css` 原浮层无 `max-height` / `overflow-y:auto`；移动端菜单继承桌面 `flex-wrap: wrap` 导致 `.dynasty-switcher` 与首项同为 `top=130`（折列，下拉 DOM 存在却整块不绘制）；41 页含切换器，仅门户静态含「先秦」，其余 40 页缺；`song/index.html` 有内联 hover 覆盖共享规则。
+- 改动（3 files / +128 −7）：`common.css` 加 `72dvh` 上限 / 滚动 / 触屏惯性 / 滚动条 / `box-sizing`、移动端 `flex-wrap:nowrap` 与 dock 避让、下拉改流内 `position:relative` + `isolation:isolate` 并禁毛玻璃；`common.js` 加 `setDynastyExpanded()`（ARIA 同步）、`sharedResourcePrefix()`（从 script src 推导前缀）、`ensurePreqinDynastyLinks()`（幂等补 40 页「先秦（源头）」）；`song/index.html` 用 `git show HEAD:` 取回原始 CRLF 字节后删 3 行内联 hover，零行尾污染。
+- 验收：Node 语法 3/3、纯逻辑单测 47/47、`git diff --check` OK、strict 与全量体检均 FAIL 0 / 历史硬错误 0 / 历史风格项 72；静态复算 41 页前置条件错误 0；真实浏览器 DOM 探针 9/9 PASS（5 移动 393×852 + 3 桌面短屏 1100×620 + 1 桌面正常 1100×852，最后「民国」在 dock 上方）；截图复核通过。线上 U4 后 4 资源 HTTP 200、新标记命中、旧标记消失，4/4 与 `git show HEAD:path` 逐字节 IDENTICAL；线上真实浏览器 4/4（`data-kbui-preqin="done"` / 「先秦（源头）」/ `kb-ui.css` / dock-toc 全命中）。
+- 踩坑（判据级）：视觉探针发现下拉 DOM 存在但截图空白，根因不是 `display:none`，而是 `column` 方向继承 `flex-wrap:wrap` 折到第二列；移动端滚到底最后一项被底部 dock 压住，靠 `padding-bottom` 而非改 dock 层级解决。再次印证「无头窗口尺寸 ≠ CSS 视口」，需 iframe / JS 探针量真值；也再次印证「只看 HTTP 200 会读到旧构建」，必须看新版独有标记 + 旧标记消失。
+- 硬约束遵守：未编造史实、未新建正文页、未改 finance/guns/xixi 内容、未刷无意义 commit。临时 8898 服务与仓库外 `_dynasty_nav_*.html` 探针已清理，端口释放（`Port8898Listening=False`，进程 0），工作区干净。
+- 本段为白班记录，不冒充夜间接力轮次；只改 Markdown 不触碰站点代码，提交 hash 以最终 `git log -1` 为准。

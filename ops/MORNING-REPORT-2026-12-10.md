@@ -140,3 +140,53 @@
 ### 收尾状态
 
 本地 8899 静态预览服务已关闭、端口释放；仓库外临时探针页 `_kbui_*.html` 已清理；工作区干净。最终体检：本轮 FAIL 0 / 历史硬错误 0 / 历史风格项 72 个文件。本文追加段与 `ops/NIGHT-SHIFT.md` 的白班记录只改 Markdown，不触碰站点代码；其提交 hash 以最终 `git log -1` 为准。
+
+---
+
+## 白班追加 2：右上角朝代导航小屏修复（U4 `5685b23`）
+
+### 一句话结论
+
+用户报「右上角朝代导航不能上下滑动、屏幕也没办法显示出所有朝代」。定位为**共享层 CSS 缺滚动约束 + 移动端 flex 折列 + 40 页缺「先秦」入口**三类问题；只改 `common.css` / `common.js` / `song/index.html` 3 个共享文件，41 个 HTML 零逐页改写。线上 4/4 与 `HEAD` 逐字节一致，线上真实浏览器 4/4 页运行时补全与交互层挂载正常。
+
+### 诊断（量化）
+
+- 393×852 下 `.dynasty-dropdown`：`clientHeight=678`、`scrollHeight=678`、`overflowY=visible`、`top=268`、`bottom=948`，最后「民国」`lastBottom=939 > innerHeight=852` → 内容在屏幕外且无滚动容器
+- `common.css` 原 `.dynasty-dropdown` 为 `position:absolute; right:0; min-width:180px`，无 `max-height` / `overflow-y:auto`
+- 移动端 `.nav` 固定高度，菜单容器继承桌面 `flex-wrap: wrap`；`.dynasty-switcher` 与第一个菜单项同为 `top=130`（折到第二列），导致下拉 DOM 存在却整块不在流内绘制
+- 静态复算 41 个含 `.dynasty-switcher` 的页面：仅 `quanshitong.html` 静态含「先秦（源头）」，其余 40 页缺
+- `song/index.html` 有内联 `.dynasty-switcher:hover .dynasty-dropdown { display:block; }`，会覆盖共享规则
+
+### 改动（3 files / +128 −7）
+
+| 文件 | 改动 |
+|---|---|
+| `common.css` | 桌面浮层 `max-height: min(72dvh,560px)` / `overflow-y:auto` / `overscroll-behavior: contain` / `-webkit-overflow-scrolling: touch` / 滚动条样式 / `box-sizing`；`.dynasty-dropdown a` 改 `min-height:40px`；移动端 `.nav` 高度自适应、`.nav > div.open` 可滚动且 `flex-wrap:nowrap`、`padding-bottom` 避让 dock；移动端下拉改 `position:relative` 流内独立层、`isolation:isolate`、禁用毛玻璃 |
+| `common.js` | `setDynastyExpanded()` 同步 `aria-haspopup` / `aria-expanded`；`sharedResourcePrefix()` 从 `common.js` 的 `src` 推导 `''` / `../`；`ensurePreqinDynastyLinks()` 幂等给 40 个旧下拉补「先秦（源头）」；Escape 关闭同步状态 |
+| `song/index.html` | 删除 3 行内联 hover 覆盖；用 `git show HEAD:song/index.html` 取回原始 CRLF 字节后再删，零行尾污染 |
+
+### 验收
+
+- Node 语法 3/3、纯逻辑单测 47/47、`git diff --check` OK
+- `kb_check.py --strict common.css common.js song/index.html`：本轮 FAIL 0；全量体检 FAIL 0 / 历史硬错误 0 / 历史风格项 72
+- 静态复算 41 页：1 页静态含先秦、40 页由运行时补全、前置条件错误 0
+- 真实浏览器 DOM 探针 **9/9 PASS**：5 个 393×852 移动页（最后「民国」`lastBottomAfter=773`、`navBottom=846`，在 dock 上方）、3 个 1100×620 桌面短屏、1 个 1100×852 桌面正常页
+- 截图复核：移动端未滚动可见「朝代导航 ▼」与前几项，滚到底可见「先秦」到「民国」；桌面短屏右上角下拉在视口内且有滚动空间，「民国」完整露出
+- **线上（U4 push 后）**：`common.css` 60898B / `common.js` 14637B / `song/index.html` 34919B / `quanshitong.html` 33821B 全部 HTTP 200；`72dvh`、`ensurePreqinDynastyLinks` 新标记命中、旧内联 hover 消失，4/4 与 `git show HEAD:path` 逐字节 IDENTICAL，未改页零污染
+- **线上真实浏览器 4/4**：`quanshitong.html` / `han/index.html` / `qing/index.html` / `song/index.html` 均 `body` 存在、`data-kbui-preqin="done"` 1 处、「先秦（源头）」1 处、`kb-ui.css` 注入、dock/toc 挂载 11 处 → 新 JS 在新构建上确实生效
+
+### 本轮没做（不粉饰）
+
+- 未逐页改 41 个 HTML；40 页「先秦」由运行时幂等补全，避免又一次整页行尾污染
+- 未新增任何史实内容；`xianqin/` 11 薄页、安史草稿、72 项历史风格项、atlas 旧基线数字仍按原遗留待办处理
+- 未做地基层（全站检索 / 全站索引 / 共享骨架 / 口径单一真源）
+
+### 建议：新增 / 维持 / 砍掉
+
+- **新增**：把「393 宽下拉可滚动 + 最后一项不被 dock 遮挡」加进常驻 smoke test；共享层改动一律配一组「移动端 + 桌面短屏」探针
+- **维持**：共享入口单点修复、运行时幂等补全替代逐页改写、`git show HEAD:path` 逐字节验收、改前先取原始 CRLF 字节
+- **砍掉**：不再在单页写 `.dynasty-*` 内联覆盖；不再用「只看 HTTP 200」判断构建新鲜度
+
+### 收尾
+
+临时 8898 静态服务已关闭、端口释放（`Port8898Listening=False`，进程 0），仓库外 `_dynasty_nav_*.html` 探针页已清理；工作区干净。本段与交接本「白班追加 2」只改 Markdown，不触碰站点代码，其提交 hash 以最终 `git log -1` 为准。
