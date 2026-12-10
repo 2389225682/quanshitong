@@ -12,7 +12,7 @@
 用法:
     python ops/gen_index_boost.py                 # 自动处理所有 < 25KB 的时期门户（按大小升序）
     python ops/gen_index_boost.py qing sui       # 指定时期
-    python ops/gen_index_boost.py --all          # 全部 14 个时期
+    python ops/gen_index_boost.py --all          # 全部 15 个时期（xinz 由 gen_period_xz.py 专管，不参与速查回填）
 """
 import os, re, sys, html
 

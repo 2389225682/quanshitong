@@ -1,6 +1,12 @@
 /* site-index.js — 由 ops/gen_full_index.py 生成，勿手改。标题取自各页 <h1>/<title>，零编造。 */
 window.KB_INDEX = [
 {
+"t": "📊 全史通 · 质量看板",
+"u": "atlas/dashboard.html",
+"c": "纵贯线索与工具",
+"k": "📊 全史通 · 质量看板 纵贯线索与工具 atlas dashboard"
+},
+{
 "t": "⚔️ 重大事件深度专题 · 总索引",
 "u": "atlas/deep-topics.html",
 "c": "纵贯线索与工具",

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>全史通 · 质量看板 - 飞飞的知识库</title>
+<link rel="stylesheet" href="../common.css">
+<style>
+  .db-wrap{max-width:1080px;margin:0 auto;padding:18px 18px 60px;}
+  .db-hero{padding:28px 22px;border-radius:18px;background:linear-gradient(135deg,rgba(99,102,241,.14),rgba(16,185,129,.10));border:1px solid rgba(127,127,127,.22);}
+  .db-hero h1{margin:0 0 8px;font-size:1.75em;line-height:1.3;}
+  .db-hero p{margin:4px 0;color:var(--text-gray,#777);font-size:.94em;line-height:1.7;}
+  .db-meta{margin-top:12px;font-size:.82em;color:var(--text-gray,#777);word-break:break-all;}
+  .db-sec{margin-top:26px;}
+  .db-sec h2{font-size:1.16em;margin:0 0 4px;display:flex;align-items:center;gap:8px;}
+  .db-sec .db-note{margin:0 0 14px;font-size:.86em;color:var(--text-gray,#777);line-height:1.65;}
+  .db-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .db-card{border:1px solid rgba(127,127,127,.22);border-radius:14px;padding:16px 14px;background:rgba(127,127,127,.055);}
+  .db-num{font-size:1.7em;font-weight:700;letter-spacing:-.02em;line-height:1.2;}
+  .db-lab{font-size:.8em;color:var(--text-gray,#777);margin-top:5px;line-height:1.5;}
+  .db-row{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px dashed rgba(127,127,127,.22);font-size:.9em;}
+  .db-row:last-child{border-bottom:none;}
+  .db-row span:last-child{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;}
+  .db-ok{color:#0a8f5b;} .db-warn{color:#b26a00;} .db-info{color:var(--text-gray,#777);}
+  .db-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px;}
+  .db-chip{display:inline-block;padding:5px 10px;border-radius:999px;border:1px solid rgba(127,127,127,.28);font-size:.82em;text-decoration:none;color:inherit;background:rgba(127,127,127,.05);}
+  .db-chip:hover{border-color:rgba(99,102,241,.6);}
+  .db-bar{margin:7px 0;}
+  .db-bar .db-bl{display:flex;justify-content:space-between;font-size:.82em;margin-bottom:4px;}
+  .db-track{height:9px;border-radius:99px;background:rgba(127,127,127,.16);overflow:hidden;}
+  .db-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,rgba(99,102,241,.75),rgba(16,185,129,.75));}
+  .db-pre{font-size:.86em;}
+  .db-pre div{padding:7px 0;border-bottom:1px dashed rgba(127,127,127,.18);}
+  .db-pre b{display:inline-block;min-width:44px;font-family:ui-monospace,monospace;font-size:.92em;}
+  .db-pre small{color:var(--text-gray,#777);}
+  .db-list{margin:0;padding-left:20px;font-size:.88em;line-height:1.85;}
+  .db-list li{margin:3px 0;}
+  .db-foot{margin-top:30px;padding-top:16px;border-top:1px solid rgba(127,127,127,.22);font-size:.85em;line-height:2;}
+  .db-foot a{margin-right:14px;}
+  code{font-size:.9em;padding:1px 5px;border-radius:5px;background:rgba(127,127,127,.13);}
+  @media(max-width:720px){.db-grid{grid-template-columns:repeat(2,1fr);}.db-hero{padding:22px 16px;}.db-wrap{padding:14px 13px 48px;}}
+</style>
+</head>
+<body>
+<div class="db-wrap">
+
+  <div class="breadcrumb" style="font-size:.86em;color:var(--text-gray,#777);margin-bottom:14px;">
+    <a href="../index.html">网站首页</a> &gt; <a href="../quanshitong.html">全史通</a> &gt; <a href="index.html">纵贯线索层</a> &gt; 质量看板
+  </div>
+
+  <div class="db-hero">
+    <h1>📊 全史通 · 质量看板</h1>
+    <p>每一次发布，都留下一份<strong>可复算的账</strong>。这一页的数字不是手写的，是脚本现场从 <code>kb-config.js</code>、文件系统和体检工具里算出来的。</p>
+    <p>口径真源只有一份；判据写进工具，不靠队长醒着。</p>
+    <div class="db-meta">生成时刻：2026-12-10 14:20　｜　配置版本 <code>2026-12-10-2</code>　｜　产物 sha256 <code>d249be3db320dec0</code></div>
+  </div>
+
+  <div class="db-sec">
+    <h2>① 规模实测</h2>
+    <p class="db-note">统计型数字每次重新计算，不写成确定事实；与历史文档里的时点基线不冲突。本看板是生成器产物，为避免自指，规模统计不含它自身（全量体检口径则含）。</p>
+    <div class="db-grid">
+      <div class="db-card"><div class="db-num">244</div><div class="db-lab">个 HTML 页面</div></div>
+      <div class="db-card"><div class="db-num">7.05</div><div class="db-lab">MB 纯 HTML 体积</div></div>
+      <div class="db-card"><div class="db-num">1,201,855</div><div class="db-lab">字中文正文</div></div>
+      <div class="db-card"><div class="db-num">244</div><div class="db-lab">条全站索引 / 22 个分类</div></div>
+    </div>
+    <div style="margin-top:16px;">
+      <p class="db-note" style="margin-bottom:6px;">按顶层目录的页面分布（前 9 类）：</p>
+      <div class="db-bar"><div class="db-bl"><span>finance</span><span>39 页</span></div><div class="db-track"><div class="db-fill" style="width:100%"></div></div></div>
+<div class="db-bar"><div class="db-bl"><span>song</span><span>13 页</span></div><div class="db-track"><div class="db-fill" style="width:33%"></div></div></div>
+<div class="db-bar"><div class="db-bl"><span>atlas</span><span>12 页</span></div><div class="db-track"><div class="db-fill" style="width:30%"></div></div></div>
+<div class="db-bar"><div class="db-bl"><span>han</span><span>12 页</span></div><div class="db-track"><div class="db-fill" style="width:30%"></div></div></div>
+<div class="db-bar"><div class="db-bl"><span>jin</span><span>12 页</span></div><div class="db-track"><div class="db-fill" style="width:30%"></div></div></div>
+<div class="db-bar"><div class="db-bl"><span>ming</span><span>12 页</span></div><div class="db-track"><div class="db-fill" style="width:30%"></div></div></div>
+<div class="db-bar"><div class="db-bl"><span>minguo</span><span>12 页</span></div><div class="db-track"><div class="db-fill" style="width:30%"></div></div></div>
+<div class="db-bar"><div class="db-bl"><span>nanbeichao</span><span>12 页</span></div><div class="db-track"><div class="db-fill" style="width:30%"></div></div></div>
+<div class="db-bar"><div class="db-bl"><span>qin</span><span>12 页</span></div><div class="db-track"><div class="db-fill" style="width:30%"></div></div></div>
+    </div>
+  </div>
+
+  <div class="db-sec">
+    <h2>② 口径真源</h2>
+    <p class="db-note">全部读自 <code>kb-config.js</code>；新增时期 / 主题 / 脉络只改那一份，本页与生成器自动跟随。</p>
+    <div class="db-grid">
+      <div class="db-card"><div class="db-num">15</div><div class="db-lab">个历史时期</div></div>
+      <div class="db-card"><div class="db-num">11</div><div class="db-lab">个主题维度</div></div>
+      <div class="db-card"><div class="db-num">11H</div><div class="db-lab">条纵贯脉络</div></div>
+      <div class="db-card"><div class="db-num">15AGE</div><div class="db-lab">页时期矩阵（15 × 12 + 1 专题）</div></div>
+    </div>
+    <p class="db-note" style="margin-top:14px;">15 站时间线（点击直达各时期门户）：</p>
+    <div class="db-chips"><a class="db-chip" href="../xianqin/index.html">先秦</a><a class="db-chip" href="../qin/index.html">秦朝</a><a class="db-chip" href="../han/index.html">汉朝</a><a class="db-chip" href="../sanguo/index.html">三国</a><a class="db-chip" href="../jin/index.html">晋朝</a><a class="db-chip" href="../nanbeichao/index.html">南北朝</a><a class="db-chip" href="../sui/index.html">隋朝</a><a class="db-chip" href="../tang/index.html">唐朝</a><a class="db-chip" href="../wudai/index.html">五代十国</a><a class="db-chip" href="../song/index.html">宋朝</a><a class="db-chip" href="../yuan/index.html">元朝</a><a class="db-chip" href="../ming/index.html">明朝</a><a class="db-chip" href="../qing/index.html">清朝</a><a class="db-chip" href="../minguo/index.html">民国</a><a class="db-chip" href="../xinz/index.html">新中国</a></div>
+    <p class="db-note" style="margin-top:14px;">11H 条思想 / 信仰 / 神话纵贯线：</p>
+    <div class="db-chips"><a class="db-chip" href="thread-myth.html">神话传说</a><a class="db-chip" href="thread-ru.html">儒家</a><a class="db-chip" href="thread-fa.html">法家</a><a class="db-chip" href="thread-dao.html">道家·道教</a><a class="db-chip" href="thread-fo.html">佛家·佛教</a><a class="db-chip" href="thread-patronage.html">历朝尊崇偏向</a></div>
+  </div>
+
+  <div class="db-sec">
+    <h2>③ 质量账本</h2>
+    <p class="db-note">验收用独立机制，不与修复机制自证。源码标签计数提示如实挂着，不粉饰；独立 HTMLParser 复算报 21 个文件，与净化正则的 19 个差 3 个（注释 / 脚本内伪标签的口径差异），两者都列入遗留，不伪装成已清零。</p>
+    <div class="db-card">
+      <div class="db-row"><span>本轮 FAIL</span><span class="db-ok">0</span></div><div class="db-row"><span>历史硬错误</span><span class="db-ok">0</span></div><div class="db-row"><span>口径漂移</span><span class="db-ok">0</span></div><div class="db-row"><span>全站内链 / 索引 URL</span><span class="db-ok">0 坏链</span></div><div class="db-row"><span>源码标签计数提示（浏览器自动纠错，不影响渲染）</span><span class="db-warn">19 个文件</span></div><div class="db-row"><span>独立模板历史板块（设计取舍，不判缺陷）</span><span class="db-info">47 个文件</span></div>
+    </div>
+  </div>
+
+  <div class="db-sec">
+    <h2>④ 口径哨兵</h2>
+    <p class="db-note">扫全站写死的「N 个时期 / N 座孤岛」，与 <code>kb-config.js</code> 真值比对；漂移即 FAIL。时点基线档案与相对数（「其他 14 个」「前 14 个」）豁免。</p>
+    <div class="db-card">
+      <div class="db-row"><span>守护中的正确口径引用</span><span class="db-ok">38 处</span></div><div class="db-row"><span>时点基线档案豁免</span><span class="db-info">4 个文件</span></div><div class="db-row"><span>漂移</span><span class="db-ok">0 处</span></div><div class="db-row"><span>真值来源</span><span class="db-info">kb-config.js → 15 个时期</span></div>
+    </div>
+  </div>
+
+  <div class="db-sec">
+    <h2>⑤ 开工前卡口 <code>--pre</code></h2>
+    <p class="db-note">把章程 §5 的踩坑判据前移成脚本结论：改生成器前先改源数据、动同一文件先取 HEAD 当前态、行尾不污染。每次开工跑一遍，不靠人记。</p>
+    <div class="db-card db-pre"><div><b class="db-ok">PASS</b> 口径真源 kb-config.js 可解析 <small>15 时期 / 11 主题 / 1 专题 / 181 页</small></div>
+<div><b class="db-ok">PASS</b> 口径哨兵零漂移 <small>守护 38 处引用 / 基线档案豁免 4 个文件</small></div>
+<div><b class="db-ok">PASS</b> 全站索引 URL 全可达 + 检索页已挂载</div>
+<div><b class="db-ok">PASS</b> 无 _ 前缀路径（Jekyll 不发布）</div>
+<div><b class="db-ok">PASS</b> 工作区行尾无污染（diff --check）</div>
+<div><b class="db-info">INFO</b> 生成器幂等标记（提示，不阻断） <small>8 支脚本，6 支未用 START/END 标记法</small></div>
+<div><b class="db-info">INFO</b> 改动同一文件前先取 HEAD 当前态 <small>git show HEAD:path —— 流程判据，逐文件人工确认（§5⑧）</small></div></div>
+  </div>
+
+  <div class="db-sec">
+    <h2>⑥ 发布四条判据</h2>
+    <p class="db-note">首次 HTTP 200 可能是旧构建；以下四条<strong>同时成立</strong>才算这一批真的上线。结论由队长线上回读后写入上线清单，本页不预写既成事实。</p>
+    <ol class="db-list">
+      <li>新版独有标记命中</li>
+      <li>新资源 HTTP 200</li>
+      <li>旧标记消失</li>
+      <li><code>git show HEAD:path</code> 与线上逐字节 IDENTICAL（本地 CRLF / 仓库 LF，比对以 HEAD 为准）</li>
+    </ol>
+  </div>
+
+  <div class="db-sec">
+    <h2>⑦ 本轮 U11 变更</h2>
+    <ul class="db-list">
+      <li>新增<strong>口径哨兵</strong>：全站写死口径与单一真源比对，漂移即 FAIL（首次运行即抓到词典页一处名实不符）。</li>
+      <li>新增 <code>--pre</code> 开工前卡口：§5 判据脚本化，流程不再依赖队长记忆。</li>
+      <li>修正<strong>工具判定语义</strong>：<code>p/li/tr/td</code> 允许省略闭合不再误报；独立模板历史板块降为信息项。72 项风格项由此拆成「真欠账」与「误判」，不把改判定包装成修好了。</li>
+      <li>追到生成器根因修口径：<code>gen_glossary.py</code>、<code>gen_index_boost.py</code>、<code>fix_breadcrumb.py</code> 三支脚本同步 15 时期口径，重跑产物仅 1 行差异。</li>
+      <li>补 2 个清朝页面包屑；修 <code>tax-line.html</code> 链接文案名实不符；<code>roadmap.html</code> 算术表补时点基线说明。</li>
+      <li>本看板由 <code>ops/gen_dashboard.py</code> 生成，幂等、零手写数字、可反复重跑。</li>
+    </ul>
+  </div>
+
+  <div class="db-foot">
+    <a href="../quanshitong.html">← 全史通门户</a>
+    <a href="index.html">纵贯线索层</a>
+    <a href="full-index.html">全站索引</a>
+    <a href="../search.html">全站检索</a>
+    <a href="roadmap.html">扩充路线图</a><br>
+    数据口径：<code>kb-config.js</code> ｜ 体检：<code>ops/kb_check.py</code> ｜ 生成：<code>ops/gen_dashboard.py</code>
+  </div>
+</div>
+<script src="../common.js"></script>
+</body>
+</html>

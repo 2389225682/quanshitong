@@ -10,7 +10,7 @@
     python ops/fix_breadcrumb.py --limit 10          # 最多补 10 个页（默认 10）
     python ops/fix_breadcrumb.py --limit 10 --verbose
 
-范围：仅限 14 个时期目录下的 HTML；不触碰 finance / guns / xixi / atlas / ops 等。
+范围：仅限 15 个时期目录下的 HTML；不触碰 finance / guns / xixi / atlas / ops 等。
 插入后立刻校验 div 开闭平衡，不平衡则回滚该文件。
 """
 import os, re, sys, glob
@@ -21,6 +21,7 @@ PERIODS = {
     'xianqin': '先秦', 'qin': '秦', 'han': '汉', 'sanguo': '三国', 'jin': '晋',
     'nanbeichao': '南北朝', 'sui': '隋', 'tang': '唐', 'wudai': '五代',
     'song': '宋', 'yuan': '元', 'ming': '明', 'qing': '清', 'minguo': '民国',
+    'xinz': '新中国',
 }
 TOPICS = {
     'institution': '国家机构', 'military': '军政制度', 'tax': '税收政策',
