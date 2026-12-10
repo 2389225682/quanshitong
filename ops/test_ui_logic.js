@@ -130,5 +130,50 @@ const toc2 = ui.buildTocModel(hs, 4);
 eq('同输入同输出', toc2, toc);
 ok('无 mount 时（Node 无 DOM）不报错', typeof ui.parsePage === 'function' && typeof ui.computeNav === 'function');
 
+console.log('=== 8 T6 新页 / 全站索引与配置一致 ===');
+const vm = require('vm');
+function loadIndex() {
+    const src = fs.readFileSync(path.join(ROOT, 'site-index.js'), 'utf8');
+    const box = { window: {} };
+    vm.runInNewContext(src, box);
+    return box.window.KB_INDEX || [];
+}
+const IDX = loadIndex();
+ok('site-index.js 存在且可解析出条目', IDX.length > 0, String(IDX.length));
+ok('索引条目 URL 无重复', new Set(IDX.map(e => e.u)).size === IDX.length, String(IDX.length));
+const missIdx = IDX.filter(e => !fs.existsSync(path.join(ROOT, e.u)));
+ok('索引 %d 条 URL 全部指向站内真实文件'.replace('%d', IDX.length), missIdx.length === 0,
+    missIdx.slice(0, 6).map(e => e.u).join(' | '));
+ok('索引每条都有 标题/分类/关键词', IDX.every(e => e.t && e.c && e.k));
+const searchSrc = fs.existsSync(path.join(ROOT, 'search.html'))
+    ? fs.readFileSync(path.join(ROOT, 'search.html'), 'utf8') : '';
+ok('search.html 存在并引用 site-index.js', /site-index\.js/.test(searchSrc));
+ok('6 条纵贯线页全部存在', CFG.threads.every(t => fs.existsSync(path.join(ROOT, 'atlas', t.file))),
+    CFG.threads.map(t => t.file).join(','));
+let missPage = [];
+for (const p of CFG.periodIds) {
+    for (const f of ['index.html'].concat(CFG.topics.map(t => t.file))) {
+        if (!fs.existsSync(path.join(ROOT, p, f))) missPage.push(p + '/' + f);
+    }
+}
+ok('全矩阵 %d 个实体页全部存在'.replace('%d', CFG.periods.length * (CFG.topics.length + 1)),
+    missPage.length === 0, missPage.slice(0, 6).join(' | '));
+const ixSrc = fs.existsSync(path.join(ROOT, 'atlas/full-index.html'))
+    ? fs.readFileSync(path.join(ROOT, 'atlas/full-index.html'), 'utf8') : '';
+// 只核「页数」硬指标；分类粒度属检索分组设计取舍，页面若改为按时期分卷、不再写「个分类」则只核页数
+const ixPage = ixSrc.match(/共 (\d+) 页/);
+const ixCat = ixSrc.match(/(\d+) 个分类/);
+ok('全站索引页规模与索引数据一致', !!ixPage && Number(ixPage[1]) === IDX.length &&
+    (!ixCat || Number(ixCat[1]) === new Set(IDX.map(e => e.c)).size),
+    ixPage ? ixPage[0] + ' vs ' + IDX.length : '未标页数口径');
+const RESIDUE = ['TODO', 'controversial', 'exclusivity', 'anthropology', 'Lorem ipsum', '待填占位'];
+const residue = [];
+for (const f of ['atlas/full-index.html', 'search.html', 'site-index.js']) {
+    if (!fs.existsSync(path.join(ROOT, f))) { residue.push(f + '(缺)'); continue; }
+    const t = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    RESIDUE.forEach(k => { if (t.indexOf(k) >= 0) residue.push(f + ':' + k); });
+}
+ok('T6 新页无占位符/中英混杂残留', residue.length === 0, residue.join(' | '));
+
 console.log('=== 结果: PASS %d / FAIL %d ===', pass, fail);
 process.exit(fail ? 1 : 0);

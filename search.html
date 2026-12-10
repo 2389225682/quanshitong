@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes">
+<title>全站检索 - 全史通 | 飞飞的知识库</title>
+<link rel="stylesheet" href="common.css">
+<style>
+.kbsearch-wrap{max-width:860px;margin:0 auto}
+.kbsearch-box{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.kbsearch-input{flex:1 1 240px;min-width:0;padding:14px 16px;font-size:1.05em;border:2px solid var(--border-color,#ddd);border-radius:10px;background:var(--bg-elevated,#fff);color:var(--text-primary,#222);box-sizing:border-box}
+.kbsearch-input:focus{outline:none;border-color:var(--accent,#c9a227)}
+.kbsearch-btn{flex:0 0 auto;padding:14px 22px;border:none;border-radius:10px;background:var(--accent,#c9a227);color:#fff;font-size:1em;cursor:pointer}
+.kbsearch-btn:active{opacity:.85}
+.kbsearch-meta{color:var(--text-gray,#888);font-size:0.9em;margin:14px 0 22px;line-height:1.6}
+.kbsearch-group{margin:24px 0}
+.kbsearch-group h3{font-size:1.05em;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border-color,#ddd)}
+.kbsearch-item{display:block;padding:9px 12px;border-radius:8px;text-decoration:none;color:var(--text-primary,#222);overflow-wrap:anywhere;word-break:break-word}
+.kbsearch-item:hover,.kbsearch-item:focus{background:var(--bg-elevated,#f6f6f6)}
+.kbsearch-item small{color:var(--text-gray,#888);margin-left:8px;font-size:0.82em;overflow-wrap:anywhere}
+.kbsearch-empty{padding:30px;text-align:center;color:var(--text-gray,#888);line-height:1.7}
+.kbsearch-empty a{color:var(--accent,#c9a227)}
+@media (max-width:600px){
+  .kbsearch-input{flex:1 1 100%;font-size:1em}
+  .kbsearch-btn{flex:1 1 100%;padding:12px}
+  .kbsearch-item small{display:block;margin:4px 0 0}
+  .kbsearch-group{margin:18px 0}
+}
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav">
+    <a href="index.html" class="logo">🔍 全站检索</a>
+    <button class="nav-toggle" aria-label="菜单">☰</button>
+    <div>
+        <a href="quanshitong.html">全史通门户</a>
+        <a href="atlas/full-index.html">全站索引</a>
+        <a href="atlas/index.html">纵贯线索</a>
+        <a href="index.html">知识库首页</a>
+    </div>
+</nav>
+<div class="container">
+    <div class="header">
+        <div class="breadcrumb">
+            <a href="index.html">网站首页</a> &gt; <a href="quanshitong.html">全史通</a> &gt; 全站检索
+        </div>
+        <h1>🔍 全站检索</h1>
+        <p style="color: var(--text-gray); font-style: italic;">纯前端检索 · 索引由 ops/gen_full_index.py 生成，标题取自各页自身，零编造</p>
+    </div>
+    <div class="section kbsearch-wrap">
+        <div class="kbsearch-box">
+            <input id="q" class="kbsearch-input" type="search" placeholder="输入关键词，如：摊丁入亩 / 佛教 / 先秦 / 物价" autocomplete="off" aria-label="检索关键词">
+            <button id="go" class="kbsearch-btn" type="button">检索</button>
+        </div>
+        <div id="meta" class="kbsearch-meta" aria-live="polite">按 / 或 Ctrl+K 聚焦输入框；多个关键词用空格分隔（同时命中）。</div>
+        <div id="out" aria-live="polite"></div>
+        <noscript><div class="kbsearch-empty">检索需要 JavaScript；也可以去 <a href="atlas/full-index.html">全站索引</a> 按分类翻查。</div></noscript>
+    </div>
+    <div class="section">
+        <h2>📌 检索范围与口径</h2>
+        <div class="definition-box">
+            <h4>📝 为什么敢说零编造</h4>
+            <p>索引数据 <code>site-index.js</code> 由生成器扫描站内全部 HTML 得到，
+            每条记录的标题取自该页 <code>&lt;h1&gt;</code> 或 <code>&lt;title&gt;</code>，
+            关键词只由标题、分类与路径组成，<strong>不另写文案、不臆造标签</strong>。
+            本页不依赖任何外部 CDN，离线也能查；新增页面后重跑生成器即可，检索与
+            <a href="atlas/full-index.html">全站索引</a> 同步更新。</p>
+        </div>
+    </div>
+    <footer style="text-align:center;padding:30px 0;color:var(--text-gray);font-size:0.85em;">
+        飞飞的知识库 · 全史通　｜　入口统一收在门户导航区
+    </footer>
+</div>
+<script src="site-index.js"></script>
+<script src="common.js"></script>
+<script>
+(function(){
+    'use strict';
+    var data = window.KB_INDEX || [];
+    var q = document.getElementById('q'), out = document.getElementById('out'), meta = document.getElementById('meta');
+    function esc(s){return String(s == null ? '' : s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+    function search(){
+        var raw = q.value.trim();
+        if(!raw){
+            out.innerHTML='<div class="kbsearch-empty">输入关键词开始检索；也可以去 <a href="atlas/full-index.html">全站索引</a> 按分类翻查。</div>';
+            meta.textContent='共 '+data.length+' 个页面待检索。按 / 或 Ctrl+K 聚焦输入框。';
+            return;
+        }
+        var words = raw.toLowerCase().split(/\s+/);
+        var hits = data.filter(function(e){
+            var hay = (e.t+' '+e.c+' '+(e.k||e.u)).toLowerCase();
+            return words.every(function(w){return hay.indexOf(w)>=0;});
+        });
+        meta.textContent = '命中 '+hits.length+' 页 / 共 '+data.length+' 页　·　关键词：'+raw;
+        if(!hits.length){
+            out.innerHTML='<div class="kbsearch-empty">没有匹配的页面，试试更短的词，或去 <a href="atlas/full-index.html">全站索引</a> 按分类翻。</div>';
+            return;
+        }
+        var groups = {};
+        hits.forEach(function(e){ (groups[e.c]=groups[e.c]||[]).push(e); });
+        var html='';
+        Object.keys(groups).sort().forEach(function(c){
+            html += '<div class="kbsearch-group"><h3>'+esc(c)+'（'+groups[c].length+'）</h3>';
+            groups[c].forEach(function(e){
+                html += '<a class="kbsearch-item" href="'+esc(e.u)+'">'+esc(e.t)+'<small>'+esc(e.u)+'</small></a>';
+            });
+            html += '</div>';
+        });
+        out.innerHTML = html;
+    }
+    q.addEventListener('input', search);
+    q.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); search(); } });
+    document.getElementById('go').addEventListener('click', search);
+    document.addEventListener('keydown', function(e){
+        var tag = e.target && e.target.tagName;
+        if((e.key==='/' && tag!=='INPUT' && tag!=='TEXTAREA') ||
+           (e.key==='k' && (e.ctrlKey||e.metaKey))){ e.preventDefault(); q.focus(); q.select(); }
+    });
+    search();
+})();
+</script>
+</body>
+</html>
