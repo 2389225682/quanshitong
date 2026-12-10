@@ -12,7 +12,7 @@ const KB_MODULES = [
         id: 'quanshitong',
         name: '全史通',
         subtitle: '从零开始，读懂中国千年',
-        description: '14 个历史时期 × 11 主题维度，用大白话讲述历史制度的来龙去脉，第一人称穿越体验古人的生活；另设「纵贯线索」把制度串成通史、「重大事件深度专题」把一件大事讲透、「术语词典」统一概念口径。',
+        description: '15 个历史时期 × 11 主题维度，用大白话讲述历史制度的来龙去脉，第一人称穿越体验古人的生活；新增「新中国」时期以史通今，逐条标明继承、演变、断绝；另设「纵贯线索」把制度、思想与信仰串成通史、「重大事件深度专题」把一件大事讲透、「术语词典」统一概念口径。',
         icon: '🏛️',
         cover: 'assets/images/covers/quanshitong.svg',
         path: 'quanshitong.html',
@@ -21,9 +21,9 @@ const KB_MODULES = [
         category: 'history',
         stats: [
             { value: '2200+', label: '年跨度' },
-            { value: '169', label: '时期与专题页' }
+            { value: '181', label: '时期与专题页' }
         ],
-        tags: ['14时期', '穿越体验', '制度解读', '纵贯线索', '深度专题', '术语词典'],
+        tags: ['15时期', '以史通今', '穿越体验', '制度解读', '纵贯线索', '深度专题', '术语词典'],
         status: 'active'
     },
 

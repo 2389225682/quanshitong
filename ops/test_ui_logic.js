@@ -23,14 +23,17 @@ function eq(name, got, want) {
 }
 
 console.log('=== 1 配置完整性 ===');
-ok('14 个时期', CFG.periods.length === 14, String(CFG.periods.length));
+ok('15 个时期', CFG.periods.length === 15, String(CFG.periods.length));
 ok('11 个主题', CFG.topics.length === 11, String(CFG.topics.length));
-ok('periodIds 与 periods 一致', CFG.periodIds.length === 14 &&
+ok('periodIds 与 periods 一致', CFG.periodIds.length === 15 &&
     CFG.periodIds.every((id, i) => id === CFG.periods[i].id));
 ok('topicIds 与 topics 一致', CFG.topicIds.length === 11 &&
     CFG.topicIds.every((id, i) => id === CFG.topics[i].id));
-ok('id 无重复', new Set(CFG.periodIds).size === 14 && new Set(CFG.topicIds).size === 11);
+ok('id 无重复', new Set(CFG.periodIds).size === 15 && new Set(CFG.topicIds).size === 11);
 ok('每个主题都有 file', CFG.topics.every(t => /^[a-z]+\.html$/.test(t.file)));
+ok('6 条纵贯脉络且 id 唯一', CFG.threads.length === 6 &&
+    new Set(CFG.threadIds).size === 6 && CFG.threads.every(t => /^thread-[a-z]+\.html$/.test(t.file)));
+ok('pageCount 由配置算出', CFG.pageCount === 15 * 12 + 1, String(CFG.pageCount));
 
 console.log('=== 2 siteRel / relUp 路径解析 ===');
 eq('线上时期页', ui.siteRel('/quanshitong/song/events.html'), 'song/events.html');
@@ -67,9 +70,12 @@ eq('跨主题下一 href', ev.nextTopic.href, 'figures.html');
 const first = ui.computeNav(ui.parsePage('/quanshitong/xianqin/events.html'));
 ok('先秦无上一朝（不回绕）', first.prevPeriod === null);
 ok('先秦有下一朝', first.nextPeriod && first.nextPeriod.name === '秦朝');
-const last = ui.computeNav(ui.parsePage('/quanshitong/minguo/events.html'));
-ok('民国无下一朝（不回绕）', last.nextPeriod === null);
-ok('民国有上一朝', last.prevPeriod && last.prevPeriod.name === '清朝');
+const penult = ui.computeNav(ui.parsePage('/quanshitong/minguo/events.html'));
+ok('民国下一朝为新中国', penult.nextPeriod && penult.nextPeriod.name === '新中国');
+ok('民国有上一朝', penult.prevPeriod && penult.prevPeriod.name === '清朝');
+const last = ui.computeNav(ui.parsePage('/quanshitong/xinz/events.html'));
+ok('新中国无下一朝（不回绕）', last.nextPeriod === null);
+ok('新中国有上一朝', last.prevPeriod && last.prevPeriod.name === '民国');
 
 const t0 = ui.computeNav(ui.parsePage('/quanshitong/tang/institution.html'));
 ok('首个主题无上一主题', t0.prevTopic === null);
@@ -80,7 +86,7 @@ const home = ui.computeNav(ui.parsePage('/quanshitong/tang/index.html'));
 eq('门户跨时期 href', home.prevPeriod.href, '../sui/index.html');
 ok('门户也给第一主题入口', home.nextTopic && home.nextTopic.href === 'institution.html');
 
-console.log('=== 5 全矩阵链接零坏链（14 时期 × 12 页逐一实查文件） ===');
+console.log('=== 5 全矩阵链接零坏链（15 时期 × 12 页逐一实查文件） ===');
 let links = 0, broken = [];
 for (const p of CFG.periodIds) {
     for (const topic of ['index'].concat(CFG.topicIds)) {

@@ -159,31 +159,52 @@
         return depth > 0 ? new Array(depth + 1).join('../') : '';
     }
 
-    /* 旧朝代页下拉只有 13 条，缺「先秦」。共享入口幂等补齐，避免逐页复制粘贴 40 次。 */
-    function ensurePreqinDynastyLinks() {
-        var href = sharedResourcePrefix() + 'xianqin/index.html';
+    /* 与 kb-config.js 的 PERIODS 同源（ops/kb_check.py 会校验两者一致）。
+       旧朝代页下拉只有 13 条，曾补「先秦」；第 15 时期「新中国」上线后改为按时间线
+       幂等补齐任意缺失时期，避免逐页复制粘贴。config 加载完成后会再校准一次。 */
+    var FALLBACK_PERIODS = [
+        ['xianqin', '先秦（源头）'], ['qin', '秦朝'], ['han', '汉朝'], ['sanguo', '三国'],
+        ['jin', '晋朝'], ['nanbeichao', '南北朝'], ['sui', '隋朝'], ['tang', '唐朝'],
+        ['wudai', '五代十国'], ['song', '宋朝'], ['yuan', '元朝'], ['ming', '明朝'],
+        ['qing', '清朝'], ['minguo', '民国'], ['xinz', '新中国']
+    ];
+
+    function ensureDynastyLinks(periods) {
+        var prefix = sharedResourcePrefix();
         document.querySelectorAll('.dynasty-dropdown').forEach(function (dd) {
-            if (dd.getAttribute('data-kbui-preqin') === 'done') return;
-            var exists = false;
-            dd.querySelectorAll('a').forEach(function (a) {
-                if ((a.getAttribute('href') || '').indexOf('xianqin/index.html') >= 0) exists = true;
-            });
-            if (!exists) {
-                var firstQin = null;
-                dd.querySelectorAll('a').forEach(function (a) {
-                    var h = (a.getAttribute('href') || '').replace(/^\.\.\//, '');
-                    if (!firstQin && h === 'qin/index.html') firstQin = a;
-                });
-                var link = document.createElement('a');
-                link.setAttribute('href', href);
-                link.textContent = '先秦（源头）';
-                dd.insertBefore(link, firstQin || dd.firstChild);
+            var links = Array.prototype.slice.call(dd.querySelectorAll('a'));
+            function find(id) {
+                return links.filter(function (a) {
+                    return (a.getAttribute('href') || '').indexOf(id + '/index.html') >= 0;
+                })[0] || null;
+            }
+            /* 从后往前插，锚点取「其后第一个已存在的时期」，保证时间线顺序正确 */
+            for (var i = periods.length - 1; i >= 0; i--) {
+                var id = periods[i][0];
+                if (find(id)) continue;
+                var a = document.createElement('a');
+                a.setAttribute('href', prefix + id + '/index.html');
+                a.textContent = periods[i][1];
+                var anchor = null;
+                for (var j = i + 1; j < periods.length; j++) {
+                    anchor = find(periods[j][0]);
+                    if (anchor) break;
+                }
+                dd.insertBefore(a, anchor);
+                links = Array.prototype.slice.call(dd.querySelectorAll('a'));
             }
             dd.setAttribute('data-kbui-preqin', 'done');
         });
     }
 
-    ensurePreqinDynastyLinks();
+    ensureDynastyLinks(FALLBACK_PERIODS);
+    /* config 异步加载完成后用真源再校准一次，双保险 */
+    window.__KB_DYNASTY_SYNC__ = function (cfg) {
+        if (!cfg || !cfg.periods) return;
+        ensureDynastyLinks(cfg.periods.map(function (p) {
+            return [p.id, p.id === 'xianqin' ? '先秦（源头）' : p.name];
+        }));
+    };
 
     document.querySelectorAll('.dynasty-switcher').forEach(function (switcher) {
         var btn = switcher.querySelector('.dynasty-switcher-btn');
@@ -307,7 +328,7 @@
         'xianqin/index.html', 'qin/index.html', 'han/index.html', 'sanguo/index.html',
         'jin/index.html', 'nanbeichao/index.html', 'sui/index.html', 'tang/index.html',
         'wudai/index.html', 'song/index.html', 'yuan/index.html', 'ming/index.html',
-        'qing/index.html', 'minguo/index.html',
+        'qing/index.html', 'minguo/index.html', 'xinz/index.html',
         'atlas/index.html', 'atlas/glossary.html', 'atlas/deep-topics.html',
         'atlas/roadmap.html', 'atlas/tax-line.html',
         'song/jingkang.html', 'song/events.html'
@@ -343,7 +364,10 @@
             s.onerror = function () { /* 静默：正文不受影响 */ };
             document.head.appendChild(s);
         }
-        load('kb-config.js', function () { load('kb-ui.js', function () {}); });
+        load('kb-config.js', function () {
+            if (window.__KB_DYNASTY_SYNC__) window.__KB_DYNASTY_SYNC__(window.KB_CONFIG);
+            load('kb-ui.js', function () {});
+        });
     } catch (e) {
         /* 渐进增强：任何异常都不影响原有 15 项交互与正文 */
     }

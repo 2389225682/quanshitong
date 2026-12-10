@@ -88,26 +88,44 @@ def check_file(p):
     return issues
 
 
+def site_config():
+    """从 kb-config.js 单一真源解析口径，避免体检脚本再硬编码 14/169 之类数字。"""
+    s = read('kb-config.js')
+
+    def ids(varname):
+        m = re.search(r'var ' + varname + r' = \[(.*?)\n    \];', s, re.S)
+        return re.findall(r"id: '([^']+)'", m.group(1)) if m else []
+
+    return {'periods': ids('PERIODS'), 'topics': ids('TOPICS'),
+            'specials': ids('SPECIALS'), 'threads': ids('THREADS')}
+
+
 def check_meta():
     issues = []
     q = read('quanshitong.html')
     r = read('kb-registry.js')
+    cfg = site_config()
+    np = len(cfg['periods'])
+    npage = np * (len(cfg['topics']) + 1) + len(cfg['specials'])
+    if not cfg['periods'] or not cfg['topics']:
+        return ['无法从 kb-config.js 解析时期 / 主题清单']
     m1 = re.search(r'home-stat-number">(\d+)</span>\s*<span class="home-stat-label">历史时期', q)
     m2 = re.search(r"value: '(\d+)', label: '时期与专题页'", r)
     if not m1:
         issues.append('门户找不到「历史时期」统计')
     if not m2:
         issues.append('注册表找不到「时期与专题页」统计')
-    if m1 and m1.group(1) != '14':
-        issues.append('门户历史时期应为 14，实际 ' + m1.group(1))
-    if m1 and m2 and m1.group(1) == '14' and m2.group(1) != '169':
-        issues.append('注册表页面数应为 169，实际 ' + m2.group(1))
-    if '14 个历史时期' not in r:
-        issues.append('注册表 description 未写 14 个历史时期')
+    if m1 and m1.group(1) != str(np):
+        issues.append('门户历史时期应为 %d，实际 %s' % (np, m1.group(1)))
+    if m2 and m2.group(1) != str(npage):
+        issues.append('注册表页面数应为 %d，实际 %s' % (npage, m2.group(1)))
+    if ('%d 个历史时期' % np) not in r:
+        issues.append('注册表 description 未写 %d 个历史时期' % np)
     if 'id="atlas-nav"' not in q:
         issues.append('门户缺统一导航分区')
-    if 'xianqin/index.html' not in q:
-        issues.append('门户缺先秦时期卡')
+    for p in cfg['periods']:
+        if p + '/index.html' not in q:
+            issues.append('门户朝代导航缺 ' + p + ' 入口')
     return issues
 
 
@@ -130,7 +148,7 @@ def main():
             all_issues[p] = iss
 
     meta = check_meta()
-    total_zh = sum(zh_count(p) for p in files)
+    total_zh = sum(zh_count(read(p)) for p in files)
     total_b = sum(os.path.getsize(p) for p in files)
 
     print('=' * 64)
@@ -178,7 +196,11 @@ def main():
             print('   FAIL ' + x)
         fails += len(meta)
     else:
-        print('   PASS 门户 14 时期 / 169 页、统一导航分区、先秦卡、注册表口径一致 ✓')
+        _cfg = site_config()
+        _np = len(_cfg['periods'])
+        _npage = _np * (len(_cfg['topics']) + 1) + len(_cfg['specials'])
+        print('   PASS 门户 %d 时期 / %d 页、统一导航分区、全部时期入口、注册表口径一致 ✓'
+              % (_np, _npage))
 
     print('\n' + '=' * 64)
     if strict:
