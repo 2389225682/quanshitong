@@ -245,7 +245,7 @@
 
     /* 作用域：'pilot' = 仅样板页；'all' = 全部引用 common.js 的页面。
        由 ops/ui_scope.py 切换，样板验收通过后才铺开。 */
-    var KB_UI_SCOPE = 'pilot';
+    var KB_UI_SCOPE = 'all';
     var KB_UI_PILOT = [
         'quanshitong.html',
         'xianqin/index.html', 'qin/index.html', 'han/index.html', 'sanguo/index.html',
