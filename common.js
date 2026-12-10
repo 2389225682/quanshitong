@@ -230,3 +230,65 @@
     }
 
 })();
+
+/* ============================================================
+   统一交互层引导器（kb-ui）
+   - 只在本文件挂一处，174 个引用 common.js 的页面零改动自动获得新交互
+   - 渐进增强：加载失败或脚本报错，正文照常可读
+   - 幂等：window.__KBUI_BOOTED__ 保证只加载一次
+   - 按当前 script 的 src 自动计算资源根目录，兼容根目录页与子目录页
+   ============================================================ */
+(function () {
+    'use strict';
+    if (window.__KBUI_BOOTED__) return;
+    window.__KBUI_BOOTED__ = true;
+
+    /* 作用域：'pilot' = 仅样板页；'all' = 全部引用 common.js 的页面。
+       由 ops/ui_scope.py 切换，样板验收通过后才铺开。 */
+    var KB_UI_SCOPE = 'pilot';
+    var KB_UI_PILOT = [
+        'quanshitong.html',
+        'xianqin/index.html', 'qin/index.html', 'han/index.html', 'sanguo/index.html',
+        'jin/index.html', 'nanbeichao/index.html', 'sui/index.html', 'tang/index.html',
+        'wudai/index.html', 'song/index.html', 'yuan/index.html', 'ming/index.html',
+        'qing/index.html', 'minguo/index.html',
+        'atlas/index.html', 'atlas/glossary.html', 'atlas/deep-topics.html',
+        'atlas/roadmap.html', 'atlas/tax-line.html',
+        'song/jingkang.html', 'song/events.html'
+    ];
+
+    try {
+        var path = location.pathname.replace(/\\/g, '/');
+        var m = path.match(/(?:^|\/)quanshitong\/(.*)$/);
+        var rel = (m ? m[1] : path.replace(/^\/+/, '')).split('?')[0].split('#')[0];
+        if (KB_UI_SCOPE === 'pilot' && KB_UI_PILOT.indexOf(rel) < 0) return;
+
+        /* 资源根目录：与 common.js 同目录 */
+        var base = '';
+        var scripts = document.getElementsByTagName('script');
+        for (var i = 0; i < scripts.length; i++) {
+            var src = scripts[i].getAttribute('src') || '';
+            if (/(^|\/)common\.js(\?|$)/.test(src)) {
+                base = src.replace(/common\.js.*$/, '');
+                break;
+            }
+        }
+
+        var link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = base + 'kb-ui.css';
+        document.head.appendChild(link);
+
+        /* 顺序加载：config 必须先于 ui */
+        function load(file, done) {
+            var s = document.createElement('script');
+            s.src = base + file;
+            s.onload = done;
+            s.onerror = function () { /* 静默：正文不受影响 */ };
+            document.head.appendChild(s);
+        }
+        load('kb-config.js', function () { load('kb-ui.js', function () {}); });
+    } catch (e) {
+        /* 渐进增强：任何异常都不影响原有 15 项交互与正文 */
+    }
+})();
