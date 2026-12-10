@@ -139,18 +139,73 @@
     });
 
     // 10. 朝代切换器
+    function setDynastyExpanded(switcher, expanded) {
+        var btn = switcher.querySelector('.dynasty-switcher-btn');
+        if (btn) btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    }
+
+    /* 从 common.js 自身的 src 推导站点内相对前缀：根页 ''，子目录页 '../' */
+    function sharedResourcePrefix() {
+        var scripts = document.getElementsByTagName('script');
+        for (var i = scripts.length - 1; i >= 0; i--) {
+            var src = scripts[i].getAttribute('src') || '';
+            var pos = src.lastIndexOf('common.js');
+            if (pos >= 0) return src.slice(0, pos);
+        }
+        var p = String(location.pathname || '').replace(/\\/g, '/');
+        var idx = p.indexOf('/quanshitong/');
+        var rel = idx >= 0 ? p.slice(idx + '/quanshitong/'.length) : p.replace(/^\/+/, '');
+        var depth = Math.max(0, rel.split('/').length - 1);
+        return depth > 0 ? new Array(depth + 1).join('../') : '';
+    }
+
+    /* 旧朝代页下拉只有 13 条，缺「先秦」。共享入口幂等补齐，避免逐页复制粘贴 40 次。 */
+    function ensurePreqinDynastyLinks() {
+        var href = sharedResourcePrefix() + 'xianqin/index.html';
+        document.querySelectorAll('.dynasty-dropdown').forEach(function (dd) {
+            if (dd.getAttribute('data-kbui-preqin') === 'done') return;
+            var exists = false;
+            dd.querySelectorAll('a').forEach(function (a) {
+                if ((a.getAttribute('href') || '').indexOf('xianqin/index.html') >= 0) exists = true;
+            });
+            if (!exists) {
+                var firstQin = null;
+                dd.querySelectorAll('a').forEach(function (a) {
+                    var h = (a.getAttribute('href') || '').replace(/^\.\.\//, '');
+                    if (!firstQin && h === 'qin/index.html') firstQin = a;
+                });
+                var link = document.createElement('a');
+                link.setAttribute('href', href);
+                link.textContent = '先秦（源头）';
+                dd.insertBefore(link, firstQin || dd.firstChild);
+            }
+            dd.setAttribute('data-kbui-preqin', 'done');
+        });
+    }
+
+    ensurePreqinDynastyLinks();
+
     document.querySelectorAll('.dynasty-switcher').forEach(function (switcher) {
         var btn = switcher.querySelector('.dynasty-switcher-btn');
         if (btn) {
+            btn.setAttribute('aria-haspopup', 'true');
+            btn.setAttribute('aria-expanded', 'false');
             btn.addEventListener('click', function (e) {
                 e.stopPropagation();
                 document.querySelectorAll('.dynasty-switcher').forEach(function (s) {
-                    if (s !== switcher) s.classList.remove('open');
+                    if (s !== switcher) {
+                        s.classList.remove('open');
+                        setDynastyExpanded(s, false);
+                    }
                 });
                 switcher.classList.toggle('open');
+                setDynastyExpanded(switcher, switcher.classList.contains('open'));
             });
             document.addEventListener('click', function (e) {
-                if (!switcher.contains(e.target)) switcher.classList.remove('open');
+                if (!switcher.contains(e.target)) {
+                    switcher.classList.remove('open');
+                    setDynastyExpanded(switcher, false);
+                }
             });
         }
     });
@@ -206,6 +261,7 @@
         if (e.key === 'Escape') {
             document.querySelectorAll('.dynasty-switcher.open').forEach(function (s) {
                 s.classList.remove('open');
+                setDynastyExpanded(s, false);
             });
             if (navLinks) navLinks.classList.remove('open');
             if (navToggle) navToggle.textContent = '\u2630';

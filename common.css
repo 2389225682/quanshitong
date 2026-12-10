@@ -443,6 +443,17 @@ img { max-width: 100%; height: auto; border-radius: var(--radius-md); }
     border-radius: var(--radius-md);
     padding: var(--space-2);
     min-width: 180px;
+    max-width: calc(100vw - var(--space-4));
+    /* 14 个朝代在短屏 / 手机上一屏放不下：给下拉框一个可见上限，让它自己滚动 */
+    max-height: min(72vh, 560px);
+    max-height: min(72dvh, 560px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(var(--primary-rgb), 0.35) transparent;
+    box-sizing: border-box;
     display: none;
     box-shadow: var(--shadow-lg);
     z-index: 101;
@@ -459,7 +470,9 @@ img { max-width: 100%; height: auto; border-radius: var(--radius-md); }
 }
 
 .dynasty-dropdown a {
-    display: block;
+    display: flex;
+    align-items: center;
+    min-height: 40px;
     padding: var(--space-2) var(--space-4);
     border-radius: var(--radius-sm);
     color: var(--text-secondary);
@@ -470,6 +483,13 @@ img { max-width: 100%; height: auto; border-radius: var(--radius-md); }
 .dynasty-dropdown a:hover {
     background: var(--primary-bg);
     color: var(--primary);
+}
+
+.dynasty-dropdown::-webkit-scrollbar { width: 6px; height: 6px; }
+.dynasty-dropdown::-webkit-scrollbar-track { background: transparent; }
+.dynasty-dropdown::-webkit-scrollbar-thumb {
+    background: rgba(var(--primary-rgb), 0.35);
+    border-radius: 3px;
 }
 
 /* 汉堡菜单 */
@@ -2015,6 +2035,11 @@ footer .copyright { color: var(--text-muted); font-size: 0.875em; }
     .nav {
         padding: 0 var(--space-4);
         gap: var(--space-2);
+        /* 移动端菜单展开后由菜单自己滚动，不再让固定高度把内容挤出屏幕 */
+        height: auto;
+        min-height: var(--nav-height);
+        flex-wrap: wrap;
+        align-content: flex-start;
     }
 
     .nav-toggle { display: flex; }
@@ -2023,14 +2048,57 @@ footer .copyright { color: var(--text-muted); font-size: 0.875em; }
         display: none;
         width: 100%;
         flex-direction: column;
+        /* 关键：不继承桌面 flex-wrap:wrap，否则 column 方向会把朝代切换器折到第二列、跑出屏幕 */
+        flex-wrap: nowrap;
         padding: var(--space-3) 0;
         background: var(--bg-elevated);
         border-radius: var(--radius-md);
         margin-top: var(--space-2);
     }
 
-    .nav > div.open { display: flex; }
+    .nav > div.open {
+        display: flex;
+        flex-basis: 100%;
+        align-items: stretch;
+        /* 多扣 32px + 32px：给粘性导航首行、圆角、边距和 iOS 安全区留出余量，确保整个菜单与末项都不贴底越界 */
+        max-height: calc(100vh - var(--nav-height) - var(--space-8) - var(--space-8));
+        max-height: calc(100dvh - var(--nav-height) - var(--space-8) - var(--space-8));
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        /* 给底部固定单手工具栏留可滚动空间，保证最后一条「民国」能停在工具栏上方 */
+        padding-bottom: calc(var(--space-8) + var(--space-8));
+    }
     .nav > div a { width: 100%; text-align: center; padding: var(--space-3) var(--space-4); min-height: 44px; }
+
+    /* 手机上把绝对下拉改为菜单内的普通区块，由汉堡菜单统一滚动；桌面仍保持右上角浮层 */
+    .dynasty-switcher,
+    .dynasty-switcher-btn { width: 100%; box-sizing: border-box; }
+    .dynasty-switcher-btn { min-height: 44px; }
+    .dynasty-switcher:hover .dynasty-dropdown { display: none; }
+    .dynasty-switcher.open .dynasty-dropdown {
+        display: block;
+        /* 用 relative 而不是 static：static + backdrop-filter/z-index 在部分移动端滚动容器里会整块不绘制 */
+        position: relative;
+        top: auto;
+        right: auto;
+        z-index: 1;
+        isolation: isolate;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        max-height: none;
+        overflow: visible;
+        /* 移动端滚动容器内禁用毛玻璃：避免部分 WebKit/Chromium 组合把整块下拉合成成空白层 */
+        background: var(--bg-elevated);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        margin-top: var(--space-2);
+        transform: none;
+        opacity: 1;
+        box-shadow: none;
+    }
 
     .hero { padding: var(--space-10) var(--space-6); }
     .hero h1 { font-size: 2em; }
