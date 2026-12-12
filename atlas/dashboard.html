@@ -52,23 +52,23 @@
     <h1>📊 全史通 · 质量看板</h1>
     <p>每一次发布，都留下一份<strong>可复算的账</strong>。这一页的数字不是手写的，是脚本现场从 <code>kb-config.js</code>、文件系统和体检工具里算出来的。</p>
     <p>口径真源只有一份；判据写进工具，不靠队长醒着。</p>
-    <div class="db-meta">生成时刻：2026-12-10 14:20　｜　配置版本 <code>2026-12-10-2</code>　｜　产物 sha256 <code>d249be3db320dec0</code></div>
+    <div class="db-meta">生成时刻：2026-12-12 15:41　｜　配置版本 <code>2026-12-10-2</code>　｜　产物 sha256 <code>33c6100799624d13</code></div>
   </div>
 
   <div class="db-sec">
     <h2>① 规模实测</h2>
     <p class="db-note">统计型数字每次重新计算，不写成确定事实；与历史文档里的时点基线不冲突。本看板是生成器产物，为避免自指，规模统计不含它自身（全量体检口径则含）。</p>
     <div class="db-grid">
-      <div class="db-card"><div class="db-num">244</div><div class="db-lab">个 HTML 页面</div></div>
-      <div class="db-card"><div class="db-num">7.05</div><div class="db-lab">MB 纯 HTML 体积</div></div>
-      <div class="db-card"><div class="db-num">1,201,855</div><div class="db-lab">字中文正文</div></div>
-      <div class="db-card"><div class="db-num">244</div><div class="db-lab">条全站索引 / 22 个分类</div></div>
+      <div class="db-card"><div class="db-num">249</div><div class="db-lab">个 HTML 页面</div></div>
+      <div class="db-card"><div class="db-num">7.36</div><div class="db-lab">MB 纯 HTML 体积</div></div>
+      <div class="db-card"><div class="db-num">1,266,891</div><div class="db-lab">字中文正文</div></div>
+      <div class="db-card"><div class="db-num">249</div><div class="db-lab">条全站索引 / 22 个分类</div></div>
     </div>
     <div style="margin-top:16px;">
       <p class="db-note" style="margin-bottom:6px;">按顶层目录的页面分布（前 9 类）：</p>
       <div class="db-bar"><div class="db-bl"><span>finance</span><span>39 页</span></div><div class="db-track"><div class="db-fill" style="width:100%"></div></div></div>
+<div class="db-bar"><div class="db-bl"><span>atlas</span><span>17 页</span></div><div class="db-track"><div class="db-fill" style="width:43%"></div></div></div>
 <div class="db-bar"><div class="db-bl"><span>song</span><span>13 页</span></div><div class="db-track"><div class="db-fill" style="width:33%"></div></div></div>
-<div class="db-bar"><div class="db-bl"><span>atlas</span><span>12 页</span></div><div class="db-track"><div class="db-fill" style="width:30%"></div></div></div>
 <div class="db-bar"><div class="db-bl"><span>han</span><span>12 页</span></div><div class="db-track"><div class="db-fill" style="width:30%"></div></div></div>
 <div class="db-bar"><div class="db-bl"><span>jin</span><span>12 页</span></div><div class="db-track"><div class="db-fill" style="width:30%"></div></div></div>
 <div class="db-bar"><div class="db-bl"><span>ming</span><span>12 页</span></div><div class="db-track"><div class="db-fill" style="width:30%"></div></div></div>
@@ -105,7 +105,7 @@
     <h2>④ 口径哨兵</h2>
     <p class="db-note">扫全站写死的「N 个时期 / N 座孤岛」，与 <code>kb-config.js</code> 真值比对；漂移即 FAIL。时点基线档案与相对数（「其他 14 个」「前 14 个」）豁免。</p>
     <div class="db-card">
-      <div class="db-row"><span>守护中的正确口径引用</span><span class="db-ok">38 处</span></div><div class="db-row"><span>时点基线档案豁免</span><span class="db-info">4 个文件</span></div><div class="db-row"><span>漂移</span><span class="db-ok">0 处</span></div><div class="db-row"><span>真值来源</span><span class="db-info">kb-config.js → 15 个时期</span></div>
+      <div class="db-row"><span>守护中的正确口径引用</span><span class="db-ok">51 处</span></div><div class="db-row"><span>时点基线档案豁免</span><span class="db-info">4 个文件</span></div><div class="db-row"><span>漂移</span><span class="db-ok">0 处</span></div><div class="db-row"><span>真值来源</span><span class="db-info">kb-config.js → 15 个时期</span></div>
     </div>
   </div>
 
@@ -113,7 +113,7 @@
     <h2>⑤ 开工前卡口 <code>--pre</code></h2>
     <p class="db-note">把章程 §5 的踩坑判据前移成脚本结论：改生成器前先改源数据、动同一文件先取 HEAD 当前态、行尾不污染。每次开工跑一遍，不靠人记。</p>
     <div class="db-card db-pre"><div><b class="db-ok">PASS</b> 口径真源 kb-config.js 可解析 <small>15 时期 / 11 主题 / 1 专题 / 181 页</small></div>
-<div><b class="db-ok">PASS</b> 口径哨兵零漂移 <small>守护 38 处引用 / 基线档案豁免 4 个文件</small></div>
+<div><b class="db-ok">PASS</b> 口径哨兵零漂移 <small>守护 51 处引用 / 基线档案豁免 4 个文件</small></div>
 <div><b class="db-ok">PASS</b> 全站索引 URL 全可达 + 检索页已挂载</div>
 <div><b class="db-ok">PASS</b> 无 _ 前缀路径（Jekyll 不发布）</div>
 <div><b class="db-ok">PASS</b> 工作区行尾无污染（diff --check）</div>
