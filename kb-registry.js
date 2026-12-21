@@ -21,7 +21,7 @@ const KB_MODULES = [
         category: 'history',
         stats: [
             { value: '2200+', label: '年跨度' },
-            { value: '181', label: '时期与专题页' }
+            { value: '182', label: '时期与专题页' }
         ],
         tags: ['15时期', '以史通今', '穿越体验', '制度解读', '纵贯线索', '深度专题', '术语词典'],
         status: 'active'

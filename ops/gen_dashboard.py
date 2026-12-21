@@ -102,7 +102,7 @@ TPL = r'''<!DOCTYPE html>
       <div class="db-card"><div class="db-num">$NP</div><div class="db-lab">个历史时期</div></div>
       <div class="db-card"><div class="db-num">$NT</div><div class="db-lab">个主题维度</div></div>
       <div class="db-card"><div class="db-num">$NTH</div><div class="db-lab">条纵贯脉络</div></div>
-      <div class="db-card"><div class="db-num">$NPAGE</div><div class="db-lab">页时期矩阵（$NP × 12 + 1 专题）</div></div>
+      <div class="db-card"><div class="db-num">$NPAGE</div><div class="db-lab">页时期矩阵（$NP × 12 + $NS 专题）</div></div>
     </div>
     <p class="db-note" style="margin-top:14px;">$NP 站时间线（点击直达各时期门户）：</p>
     <div class="db-chips">$PCHIPS</div>
@@ -260,14 +260,16 @@ def build(stamp=None):
         ZH=format(total_zh, ','), NIDX=len(us), NCAT=len(set(cats)),
         NTOP=len(tops), BARS='\n'.join(bars),
         NP=len(cfg['periods']), NT=len(cfg['topics']),
-        NTH=len(cfg['thread_ids']),
+        NTH=len(cfg['thread_ids']), NS=len(cfg['specials']),
         NPAGE=len(cfg['periods']) * (len(cfg['topics']) + 1) + len(cfg['specials']),
         PCHIPS=pchips, TCHIPS=tchips,
         LEDGER=ledger, SENTINEL=sentinel, PREROWS='\n'.join(prerows),
     )
     html = TPL
-    for k, v in mapping.items():
-        html = html.replace('$' + k, str(v))
+    # 按 key 长度降序替换：否则 '$NP' 会先把 '$NPAGE' 截断成 '15AGE'、
+    # '$NT' 会把 '$NTH' 截断成 '11H'。幂等自证两次错得一样，发现不了这类问题。
+    for k in sorted(mapping, key=len, reverse=True):
+        html = html.replace('$' + k, str(mapping[k]))
     sha = hashlib.sha256(html.encode('utf-8')).hexdigest()[:16]
     return html.replace('$SHA', sha)
 

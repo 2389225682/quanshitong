@@ -54,7 +54,8 @@
 
     /* 不参与「时期 × 主题」矩阵、但需要被导航识别的页 */
     var SPECIALS = [
-        { id: 'jingkang', name: '靖康之耻', period: 'song', file: 'jingkang.html' }
+        { id: 'jingkang', name: '靖康之耻', period: 'song', file: 'jingkang.html' },
+        { id: 'anshi',    name: '安史之乱', period: 'tang', file: 'anshi.html' }
     ];
 
     /* 思想 / 信仰 / 神话纵贯脉络：回答「今天的我们是怎么被塑造的」
@@ -70,7 +71,7 @@
     ];
 
     return {
-        version: '2026-12-10-2',
+        version: '2026-12-21-1',
         siteName: '全史通',
         portal: 'quanshitong.html',
         home: 'index.html',

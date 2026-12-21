@@ -33,7 +33,11 @@ ok('id 无重复', new Set(CFG.periodIds).size === 15 && new Set(CFG.topicIds).s
 ok('每个主题都有 file', CFG.topics.every(t => /^[a-z]+\.html$/.test(t.file)));
 ok('6 条纵贯脉络且 id 唯一', CFG.threads.length === 6 &&
     new Set(CFG.threadIds).size === 6 && CFG.threads.every(t => /^thread-[a-z]+\.html$/.test(t.file)));
-ok('pageCount 由配置算出', CFG.pageCount === 15 * 12 + 1, String(CFG.pageCount));
+ok('pageCount 由配置算出',
+    CFG.pageCount === CFG.periodIds.length * (CFG.topicIds.length + 1) + CFG.specials.length,
+    String(CFG.pageCount));
+ok('2 个矩阵外专题都有 file', CFG.specials.length === 2 &&
+    CFG.specials.every(s => /^[a-z]+\.html$/.test(s.file)));
 
 console.log('=== 2 siteRel / relUp 路径解析 ===');
 eq('线上时期页', ui.siteRel('/quanshitong/song/events.html'), 'song/events.html');
